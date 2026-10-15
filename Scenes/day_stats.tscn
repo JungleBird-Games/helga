@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dmijqshwup52t"]
 
-[ext_resource type="Texture2D" uid="uid://bohvrb1sg1xt0" path="res://Sprites/pngwing.com(11).png" id="1_yvda1"]
+[ext_resource type="Texture2D" uid="uid://bohvrb1sg1xt0" path="res://Sprites/paper.png" id="1_yvda1"]
 
 [node name="DayStats" type="Node2D" unique_id=1390861934]
 

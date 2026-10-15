@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="OrderData" format=3 uid="uid://blffbns52qx84"]
+
+[ext_resource type="Script" uid="uid://of14pmvi7qic" path="res://Data/Dishes/dish_data.gd" id="1_2grvt"]
+[ext_resource type="Script" uid="uid://lg72n78qoxjt" path="res://Data/Orders/order_data.gd" id="2_u7l1b"]
+[ext_resource type="Resource" uid="uid://u2rns0rcg1ma" path="res://Data/Dishes/dried_herring.tres" id="2_uin5i"]
+[ext_resource type="Resource" uid="uid://rabrbcroc2tl" path="res://Data/Dishes/filleted_herring.tres" id="3_0l3ql"]
+
+[resource]
+script = ExtResource("2_u7l1b")
+possible_dishes = Array[ExtResource("1_2grvt")]([ExtResource("2_uin5i"), ExtResource("3_0l3ql")])
+metadata/_custom_type_script = "uid://lg72n78qoxjt"

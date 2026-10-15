@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cfp1eab06vojy"]
 
-[ext_resource type="Texture2D" uid="uid://3cv7m8nh48u3" path="res://Sprites/pngwing.com(8).png" id="1_7tiyv"]
+[ext_resource type="Script" uid="uid://vhh0hksdaf6e" path="res://Scripts/customer.gd" id="1_r8ta2"]
+[ext_resource type="Texture2D" uid="uid://cofder1xcsg2o" path="res://Sprites/customers/johannes.png" id="2_f7asb"]
 
 [sub_resource type="Animation" id="Animation_r8ta2"]
 length = 0.001
@@ -55,10 +56,11 @@ _data = {
 }
 
 [node name="Customer" type="Node2D" unique_id=1016450117]
+script = ExtResource("1_r8ta2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1779356067]
 scale = Vector2(0.908, 0.908)
-texture = ExtResource("1_7tiyv")
+texture = ExtResource("2_f7asb")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=555846360]
 libraries/ = SubResource("AnimationLibrary_co351")

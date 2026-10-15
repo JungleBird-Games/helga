@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CustomerData" format=3 uid="uid://bxdrcvgbq0vk0"]
+
+[ext_resource type="Script" uid="uid://lg72n78qoxjt" path="res://Data/Orders/order_data.gd" id="1_h8vgn"]
+[ext_resource type="Script" uid="uid://cfkwo7ollujh3" path="res://Data/Customers/customer_data.gd" id="2_8d3lm"]
+[ext_resource type="Resource" uid="uid://blffbns52qx84" path="res://Data/Orders/order_any_herring.tres" id="2_q0rp7"]
+[ext_resource type="Resource" uid="uid://ck8iwhx0owv8n" path="res://Data/Orders/order_any_filleted.tres" id="3_d127m"]
+[ext_resource type="Texture2D" uid="uid://b5gwbit3frbuy" path="res://Sprites/customers/teimo.png" id="5_13whn"]
+
+[resource]
+script = ExtResource("2_8d3lm")
+visual_skin = ExtResource("5_13whn")
+possible_orders = Array[ExtResource("1_h8vgn")]([ExtResource("2_q0rp7"), ExtResource("3_d127m")])
+metadata/_custom_type_script = "uid://cfkwo7ollujh3"

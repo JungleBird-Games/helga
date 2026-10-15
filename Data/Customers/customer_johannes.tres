@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CustomerData" format=3 uid="uid://dpl7qe8uv6be"]
+
+[ext_resource type="Script" uid="uid://lg72n78qoxjt" path="res://Data/Orders/order_data.gd" id="1_s5wxd"]
+[ext_resource type="Resource" uid="uid://bs5jwry8mgiy2" path="res://Data/Orders/order_any_fish.tres" id="2_itgui"]
+[ext_resource type="Script" uid="uid://cfkwo7ollujh3" path="res://Data/Customers/customer_data.gd" id="2_mmodm"]
+[ext_resource type="Resource" uid="uid://6ntyteisc6e2" path="res://Data/Orders/order_any_cod.tres" id="3_6ua8b"]
+[ext_resource type="Texture2D" uid="uid://cofder1xcsg2o" path="res://Sprites/customers/johannes.png" id="5_mj7u7"]
+
+[resource]
+script = ExtResource("2_mmodm")
+visual_skin = ExtResource("5_mj7u7")
+possible_orders = Array[ExtResource("1_s5wxd")]([ExtResource("2_itgui"), ExtResource("3_6ua8b")])
+metadata/_custom_type_script = "uid://cfkwo7ollujh3"

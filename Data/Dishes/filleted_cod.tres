@@ -1,10 +1,11 @@
 [gd_resource type="Resource" script_class="DishData" format=3 uid="uid://bfxkfu252l4pg"]
 
 [ext_resource type="Script" uid="uid://of14pmvi7qic" path="res://Data/Dishes/dish_data.gd" id="1_cewcm"]
+[ext_resource type="Texture2D" uid="uid://cp21vqkfthf20" path="res://Sprites/dishes/filleted_cod.png" id="2_obpv6"]
 
 [resource]
 script = ExtResource("1_cewcm")
-id = "3"
 name = "Filleted Herring"
 price = 100.0
+texture = ExtResource("2_obpv6")
 metadata/_custom_type_script = "uid://of14pmvi7qic"

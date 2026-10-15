@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c2tx0cg55yajf"]
+
+[ext_resource type="Texture2D" uid="uid://cwxp48op6gosb" path="res://Sprites/market_bg.jpg" id="1_2shtd"]
+[ext_resource type="Texture2D" uid="uid://dvqatqun0j5nk" path="res://Sprites/table.png" id="2_io27d"]
+[ext_resource type="PackedScene" uid="uid://cfp1eab06vojy" path="res://customer.tscn" id="5_k6jq0"]
+[ext_resource type="Texture2D" uid="uid://dq3s1d5icu3ph" path="res://Sprites/fish.png" id="5_s8dlv"]
+
+[sub_resource type="GDScript" id="GDScript_ahihw"]
+resource_name = "day_label"
+script/source = "extends Label
+
+func _ready() -> void:
+	text = \"День %d\" % $\"/root/Global\".current_day
+"
+
+[node name="Shop" type="Node2D" unique_id=1380277365]
+
+[node name="MarketBg" type="Sprite2D" parent="." unique_id=230878569]
+position = Vector2(638, 361.5)
+scale = Vector2(3.6055555, 3.0708334)
+texture = ExtResource("1_2shtd")
+
+[node name="Customer" parent="." unique_id=1016450117 instance=ExtResource("5_k6jq0")]
+position = Vector2(651, 582)
+
+[node name="Table" type="Sprite2D" parent="." unique_id=1157319760]
+position = Vector2(670, 758)
+scale = Vector2(1.3175, 1)
+texture = ExtResource("2_io27d")
+
+[node name="Fish" type="Sprite2D" parent="." unique_id=922693493]
+position = Vector2(354, 603)
+rotation = 0.17453292
+scale = Vector2(0.43577495, 0.43577495)
+texture = ExtResource("5_s8dlv")
+
+[node name="Fish2" type="Sprite2D" parent="." unique_id=835992303]
+position = Vector2(466, 602.99994)
+rotation = 0.17453292
+scale = Vector2(0.43577495, 0.43577495)
+texture = ExtResource("5_s8dlv")
+
+[node name="Fish3" type="Sprite2D" parent="." unique_id=15523151]
+position = Vector2(585.99994, 595)
+rotation = 0.17453292
+scale = Vector2(0.43577495, 0.43577495)
+texture = ExtResource("5_s8dlv")
+
+[node name="Fish4" type="Sprite2D" parent="." unique_id=1057871252]
+position = Vector2(671.99994, 600)
+rotation = 0.17453292
+scale = Vector2(0.43577495, 0.43577495)
+texture = ExtResource("5_s8dlv")
+
+[node name="Fish5" type="Sprite2D" parent="." unique_id=1427306407]
+position = Vector2(779, 596)
+rotation = 0.17453292
+scale = Vector2(0.43577495, 0.43577495)
+texture = ExtResource("5_s8dlv")
+
+[node name="Label" type="Label" parent="." unique_id=804918089]
+offset_left = 25.0
+offset_top = 16.0
+offset_right = 237.0
+offset_bottom = 101.0
+script = SubResource("GDScript_ahihw")

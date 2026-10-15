@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DishData" format=3 uid="uid://rabrbcroc2tl"]
+
+[ext_resource type="Script" uid="uid://of14pmvi7qic" path="res://Data/Dishes/dish_data.gd" id="1_euu2a"]
+
+[resource]
+script = ExtResource("1_euu2a")
+id = "2"
+name = "Filleted Cod"
+price = 100.0
+metadata/_custom_type_script = "uid://of14pmvi7qic"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DishData" format=3 uid="uid://u2rns0rcg1ma"]
+
+[ext_resource type="Script" uid="uid://of14pmvi7qic" path="res://Data/Dishes/dish_data.gd" id="1_k2djf"]
+
+[resource]
+script = ExtResource("1_k2djf")
+id = "1"
+name = "Dried Herring"
+price = 100.0
+metadata/_custom_type_script = "uid://of14pmvi7qic"

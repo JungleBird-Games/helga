@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dso82r4mn8cg5"]
+
+[ext_resource type="Texture2D" uid="uid://cg4uwi88lphr4" path="res://Sprites/kitchen_board.png" id="1_v6t1i"]
+[ext_resource type="Texture2D" uid="uid://dq3s1d5icu3ph" path="res://Sprites/fish.png" id="2_kqqjs"]
+
+[node name="Cooking" type="Node2D" unique_id=1921250406]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=394568500]
+position = Vector2(376.00006, 341)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_v6t1i")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1459039315]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(1069.0001, 185)
+scale = Vector2(0.85961556, 0.97773963)
+texture = ExtResource("1_v6t1i")
+
+[node name="Fish" type="Sprite2D" parent="." unique_id=1522370181]
+position = Vector2(375.00003, 395.00003)
+rotation = 1.4538592
+scale = Vector2(0.25342083, 0.2534208)
+texture = ExtResource("2_kqqjs")

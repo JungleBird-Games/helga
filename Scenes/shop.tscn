@@ -16,11 +16,11 @@
 resource_name = "shop_level_manager"
 script/source = "extends Node2D
 
+
 @export var allowed_customers: Array[CustomerData] = []
 @export var customer_prefab: PackedScene
 var current_customer: Customer
-var served_customers: int = 0
-var target: int = 5
+@onready var global = $\"/root/Global\"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,7 +28,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$Label2.text = \"Посетителей обслужено: %d/%d\" % [served_customers, target]
+	$Label2.text = \"Посетителей обслужено: %d/%d\" % [global.served_customers, global.target]
 
 func spawn_customer() -> void:
 	if allowed_customers.is_empty(): return
@@ -46,8 +46,8 @@ func spawn_customer() -> void:
 
 func despawn_customer():
 	current_customer.queue_free()
-	served_customers += 1
-	if served_customers < target:
+	global.served_customers += 1
+	if global.served_customers < global.target:
 		spawn_customer()
 	else:
 		_finish_day()
@@ -93,6 +93,56 @@ func set_order(dish_name: String) -> void:
 
 [sub_resource type="LabelSettings" id="LabelSettings_12j5o"]
 font_size = 33
+
+[sub_resource type="LabelSettings" id="LabelSettings_61ot5"]
+font_size = 39
+
+[sub_resource type="GDScript" id="GDScript_pohj0"]
+resource_name = "intro_day_label"
+script/source = "extends Label
+
+
+func _ready() -> void:
+	var global = $\"/root/Global\"
+	text = \"День %d\" % global.current_day
+"
+
+[sub_resource type="Animation" id="Animation_ow1eo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_k6pkm"]
+resource_name = "fade_out"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1sjcd"]
+_data = {
+&"RESET": SubResource("Animation_ow1eo"),
+&"fade_out": SubResource("Animation_k6pkm")
+}
 
 [node name="Shop" type="Node2D" unique_id=1380277365]
 script = SubResource("GDScript_r8ta2")
@@ -167,3 +217,28 @@ offset_top = 69.0
 offset_right = 171.0
 offset_bottom = 145.0
 text = "dgssdfgsfg"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=993824497]
+offset_left = -4.0
+offset_top = -5.0
+offset_right = 1285.0
+offset_bottom = 725.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=1158619120]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Label" type="Label" parent="ColorRect/CenterContainer" unique_id=1657365971]
+layout_mode = 2
+text = "День 1"
+label_settings = SubResource("LabelSettings_61ot5")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = SubResource("GDScript_pohj0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=51465809]
+libraries/ = SubResource("AnimationLibrary_1sjcd")
+autoplay = &"fade_out"

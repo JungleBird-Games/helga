@@ -3,7 +3,7 @@ extends Node2D
 
 # Ссылки на внутренние узлы префаба
 @onready var sprite: Sprite2D = $Sprite2D
-@onready var animation_player: AnimationPlayer = $AnimationPlay
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 # Данные, которые клиент выберет
 var preset: CustomerData

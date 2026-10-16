@@ -2,9 +2,75 @@
 
 [ext_resource type="Texture2D" uid="uid://bohvrb1sg1xt0" path="res://Sprites/paper.png" id="1_yvda1"]
 
+[sub_resource type="GDScript" id="GDScript_2qlew"]
+resource_name = "day_stats_level_manager"
+script/source = "extends Node2D
+
+@onready var global: Node = $\"/root/Global\"
+@onready var day_label: Label = $DayLabel
+@onready var customers_label: Label = $CustomersLabel
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	day_label.text = \"День %d\" % global.current_day
+	customers_label.text = \"Посетителей обслужено: %d/%d\" % [global.served_customers, global.target]
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_yvda1"]
+font_size = 34
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_12j5o"]
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_12j5o"]
+resource_name = "proceed_button"
+script/source = "extends Button
+
+func _ready():
+	pressed.connect(_next_day)
+
+func _next_day():
+	var global = $\"/root/Global\"
+	var path = \"res://Scenes/shop.tscn\"
+	
+	global.current_day += 1
+	global.served_customers = 0
+	
+	get_tree().change_scene_to_file(path)
+"
+
 [node name="DayStats" type="Node2D" unique_id=1390861934]
+script = SubResource("GDScript_2qlew")
 
 [node name="Pngwing_com(11)" type="Sprite2D" parent="." unique_id=1055563102]
 position = Vector2(631, 359.00003)
 scale = Vector2(0.39297253, 0.39297253)
 texture = ExtResource("1_yvda1")
+
+[node name="DayLabel" type="Label" parent="." unique_id=1442298182]
+offset_left = 595.0
+offset_top = 183.0
+offset_right = 710.0
+offset_bottom = 230.0
+rotation = 0.09250245
+text = "День 1"
+label_settings = SubResource("LabelSettings_yvda1")
+
+[node name="CustomersLabel" type="Label" parent="." unique_id=393383793]
+offset_left = 519.99994
+offset_top = 251.0
+offset_right = 807.99994
+offset_bottom = 279.0
+rotation = 0.09250245
+text = "Посетителей обслужено: 0/5"
+label_settings = SubResource("LabelSettings_12j5o")
+
+[node name="Button" type="Button" parent="." unique_id=2023009775]
+offset_left = 1062.0
+offset_top = 618.0
+offset_right = 1245.0
+offset_bottom = 690.0
+text = "Продолжить"
+script = SubResource("GDScript_12j5o")

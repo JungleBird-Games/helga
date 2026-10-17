@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FishData" format=3 uid="uid://b7eqjonqlxpw0"]
+
+[ext_resource type="Script" uid="uid://0430j3vlrcis" path="res://Data/Fish/fish_data.gd" id="1_xhit0"]
+[ext_resource type="Texture2D" uid="uid://dmabsk5mbd24s" path="res://Sprites/fish/cod/full.png" id="2_2vynd"]
+
+[resource]
+script = ExtResource("1_xhit0")
+name = "Cod"
+weight = 3000.0
+texture = ExtResource("2_2vynd")

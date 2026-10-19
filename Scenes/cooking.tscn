@@ -1,23 +1,28 @@
 [gd_scene format=3 uid="uid://dso82r4mn8cg5"]
 
+[ext_resource type="Script" uid="uid://q0fq81b56vb6" path="res://Scripts/cooking.gd" id="1_jhubm"]
 [ext_resource type="Texture2D" uid="uid://cg4uwi88lphr4" path="res://Sprites/kitchen_board.png" id="1_v6t1i"]
-[ext_resource type="Texture2D" uid="uid://dq3s1d5icu3ph" path="res://Sprites/fish.png" id="2_kqqjs"]
+[ext_resource type="PackedScene" uid="uid://evrwxkpvauno" path="res://Scenes/fish.tscn" id="3_kqqjs"]
+[ext_resource type="Resource" uid="uid://b7eqjonqlxpw0" path="res://Data/Fish/cod.tres" id="4_jhubm"]
+[ext_resource type="Resource" uid="uid://7w0ocyi2i7j4" path="res://Data/Fish/herring.tres" id="6_7w5j8"]
 
 [node name="Cooking" type="Node2D" unique_id=1921250406]
+script = ExtResource("1_jhubm")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=394568500]
+[node name="Board" type="Sprite2D" parent="." unique_id=394568500]
 position = Vector2(376.00006, 341)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("1_v6t1i")
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1459039315]
-modulate = Color(0, 1, 1, 1)
-position = Vector2(1069.0001, 185)
-scale = Vector2(0.85961556, 0.97773963)
+[node name="Table" type="Sprite2D" parent="." unique_id=1459039315]
+self_modulate = Color(0.21176471, 1, 1, 1)
+position = Vector2(1048, 205)
 texture = ExtResource("1_v6t1i")
 
-[node name="Fish" type="Sprite2D" parent="." unique_id=1522370181]
-position = Vector2(375.00003, 395.00003)
-rotation = 1.4538592
-scale = Vector2(0.25342083, 0.2534208)
-texture = ExtResource("2_kqqjs")
+[node name="Fish2" parent="Table" unique_id=332330793 instance=ExtResource("3_kqqjs")]
+position = Vector2(0, -85)
+preset = ExtResource("4_jhubm")
+
+[node name="Fish3" parent="Table" unique_id=1799262239 instance=ExtResource("3_kqqjs")]
+position = Vector2(0, 65)
+preset = ExtResource("6_7w5j8")

@@ -1,58 +1,29 @@
 [gd_scene format=3 uid="uid://evrwxkpvauno"]
 
-[sub_resource type="GDScript" id="GDScript_wgtxy"]
-resource_name = "fish"
-script/source = "extends Node2D
-
-@export var preset: FishData
-@onready var sprite: Sprite2D = $Sprite2D
-@onready var hover_area = $Area2D
-@onready var tip_label = $TipLabel
-var fish_name: String
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	if preset.texture:
-		sprite.texture = preset.texture
-	fish_name = preset.name
-	tip_label.text = fish_name
-	
-	hover_area.mouse_entered.connect(show_tip)
-	hover_area.mouse_exited.connect(hide_tip)
-	hover_area.input_event.connect(
-		func (viewport: Node, event: InputEvent, shape_idx: int):
-			on_fish_clicked(viewport, event, shape_idx)
-	)
-
-func show_tip():
-	tip_label.visible = true
-
-func hide_tip():
-	tip_label.visible = false
-
-func on_fish_clicked(viewport: Node, event: InputEvent, shape_idx: int):
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		$\"/root/Scripts/Cooking\".put_fish_on_board(fish_name)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
+[ext_resource type="Script" uid="uid://5fa26ye20wqc" path="res://Scripts/fish.gd" id="1_c4ibo"]
+[ext_resource type="Texture2D" uid="uid://dmabsk5mbd24s" path="res://Sprites/fish/cod/full.png" id="1_twvwo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wgtxy"]
+size = Vector2(300, 100)
 
 [node name="Fish" type="Node2D" unique_id=396383294]
-script = SubResource("GDScript_wgtxy")
+script = ExtResource("1_c4ibo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1021720559]
+texture = ExtResource("1_twvwo")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=665416474]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1878088040]
+position = Vector2(0, 8.5)
 shape = SubResource("RectangleShape2D_wgtxy")
 
 [node name="TipLabel" type="Label" parent="." unique_id=953327004]
-offset_right = 40.0
-offset_bottom = 23.0
+visible = false
+offset_left = -40.0
+offset_top = -98.0
+offset_right = 42.0
+offset_bottom = -75.0
+text = "Fish Name"
+horizontal_alignment = 1
+vertical_alignment = 1

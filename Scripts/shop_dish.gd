@@ -10,6 +10,12 @@ var dish_name: String
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if preset: initialize()
+	
+	
+
+# Called when the node enters the scene tree for the first time.
+func initialize() -> void:
 	if preset.texture:
 		sprite.texture = preset.texture
 	dish_name = preset.name
@@ -21,7 +27,6 @@ func _ready() -> void:
 		func (viewport: Node, event: InputEvent, shape_idx: int):
 			on_dish_clicked(viewport, event, shape_idx)
 	)
-	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

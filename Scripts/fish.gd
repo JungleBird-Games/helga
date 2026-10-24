@@ -31,7 +31,7 @@ func hide_tip():
 func on_fish_clicked(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		$"/root/Cooking".put_fish_on_board(self)
-
+		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

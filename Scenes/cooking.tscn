@@ -2,12 +2,33 @@
 
 [ext_resource type="Script" uid="uid://q0fq81b56vb6" path="res://Scripts/cooking.gd" id="1_jhubm"]
 [ext_resource type="Texture2D" uid="uid://cg4uwi88lphr4" path="res://Sprites/kitchen_board.png" id="1_v6t1i"]
+[ext_resource type="PackedScene" uid="uid://cukofpbgl7fox" path="res://shop_dish.tscn" id="2_7w5j8"]
+[ext_resource type="Resource" uid="uid://bfxkfu252l4pg" path="res://Data/Dishes/filleted_cod.tres" id="3_5t8r7"]
 [ext_resource type="PackedScene" uid="uid://evrwxkpvauno" path="res://Scenes/fish.tscn" id="3_kqqjs"]
+[ext_resource type="Resource" uid="uid://rabrbcroc2tl" path="res://Data/Dishes/filleted_herring.tres" id="4_8l6gq"]
 [ext_resource type="Resource" uid="uid://b7eqjonqlxpw0" path="res://Data/Fish/cod.tres" id="4_jhubm"]
+[ext_resource type="Resource" uid="uid://u2rns0rcg1ma" path="res://Data/Dishes/dried_herring.tres" id="5_jba1e"]
 [ext_resource type="Resource" uid="uid://7w0ocyi2i7j4" path="res://Data/Fish/herring.tres" id="6_7w5j8"]
+[ext_resource type="PackedScene" uid="uid://caeyth671tl3f" path="res://Scenes/knife.tscn" id="10_8l6gq"]
+
+[sub_resource type="GDScript" id="GDScript_8l6gq"]
+resource_name = "go_to_shop"
+script/source = "extends Button
+
+func _ready():
+	pressed.connect(_load_scene)
+
+func _load_scene():
+	var path = \"res://Scenes/shop.tscn\"
+	get_tree().change_scene_to_file(path)
+"
 
 [node name="Cooking" type="Node2D" unique_id=1921250406]
 script = ExtResource("1_jhubm")
+dish_prefab = ExtResource("2_7w5j8")
+filleted_cod_data = ExtResource("3_5t8r7")
+filleted_herring_data = ExtResource("4_8l6gq")
+dried_herring_data = ExtResource("5_jba1e")
 
 [node name="Board" type="Sprite2D" parent="." unique_id=394568500]
 position = Vector2(376.00006, 341)
@@ -26,3 +47,15 @@ preset = ExtResource("4_jhubm")
 [node name="Fish3" parent="Table" unique_id=1799262239 instance=ExtResource("3_kqqjs")]
 position = Vector2(0, 65)
 preset = ExtResource("6_7w5j8")
+
+[node name="Knife" parent="." unique_id=1751208103 instance=ExtResource("10_8l6gq")]
+position = Vector2(148, 178.00002)
+scale = Vector2(0.455, 0.455)
+
+[node name="Button" type="Button" parent="." unique_id=104523809]
+offset_left = 13.0
+offset_top = 649.0
+offset_right = 239.0
+offset_bottom = 709.0
+text = "go to shop "
+script = SubResource("GDScript_8l6gq")

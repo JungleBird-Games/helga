@@ -15,6 +15,7 @@
 resource_name = "go_to_shop"
 script/source = "extends Button
 
+
 func _ready():
 	pressed.connect(_load_scene)
 
@@ -53,9 +54,9 @@ position = Vector2(148, 178.00002)
 scale = Vector2(0.455, 0.455)
 
 [node name="Button" type="Button" parent="." unique_id=104523809]
-offset_left = 13.0
-offset_top = 649.0
-offset_right = 239.0
-offset_bottom = 709.0
+offset_left = 262.0
+offset_top = 644.0
+offset_right = 488.0
+offset_bottom = 704.0
 text = "go to shop "
 script = SubResource("GDScript_8l6gq")

@@ -1,0 +1,363 @@
+[gd_scene format=3 uid="uid://bscfm032n010h"]
+
+[ext_resource type="Script" uid="uid://q0fq81b56vb6" path="res://Scripts/cooking.gd" id="1_nngtn"]
+[ext_resource type="PackedScene" uid="uid://cukofpbgl7fox" path="res://shop_dish.tscn" id="2_vofx3"]
+[ext_resource type="Resource" uid="uid://bfxkfu252l4pg" path="res://Data/Dishes/filleted_cod.tres" id="3_00k4y"]
+[ext_resource type="Resource" uid="uid://rabrbcroc2tl" path="res://Data/Dishes/filleted_herring.tres" id="4_3a44l"]
+[ext_resource type="Resource" uid="uid://u2rns0rcg1ma" path="res://Data/Dishes/dried_herring.tres" id="5_0cmrb"]
+[ext_resource type="Texture2D" uid="uid://cg4uwi88lphr4" path="res://Sprites/kitchen_board.png" id="6_pnhnk"]
+[ext_resource type="PackedScene" uid="uid://evrwxkpvauno" path="res://Scenes/fish.tscn" id="7_24uko"]
+[ext_resource type="Resource" uid="uid://b7eqjonqlxpw0" path="res://Data/Fish/cod.tres" id="8_gf56v"]
+[ext_resource type="Resource" uid="uid://7w0ocyi2i7j4" path="res://Data/Fish/herring.tres" id="9_6y3s5"]
+[ext_resource type="PackedScene" uid="uid://caeyth671tl3f" path="res://Scenes/knife.tscn" id="10_u0did"]
+[ext_resource type="Script" uid="uid://cfkwo7ollujh3" path="res://Data/Customers/customer_data.gd" id="11_53r2q"]
+[ext_resource type="Resource" uid="uid://x6d20yad7m3r" path="res://Data/Customers/customer_petra.tres" id="12_luodc"]
+[ext_resource type="Resource" uid="uid://bxdrcvgbq0vk0" path="res://Data/Customers/customer_teimo.tres" id="13_1cgv8"]
+[ext_resource type="Resource" uid="uid://dpl7qe8uv6be" path="res://Data/Customers/customer_johannes.tres" id="14_hcs0j"]
+[ext_resource type="PackedScene" uid="uid://cfp1eab06vojy" path="res://customer.tscn" id="15_t205d"]
+[ext_resource type="Texture2D" uid="uid://dv17ky5wwgivm" path="res://Sprites/bg.png" id="16_idpk0"]
+[ext_resource type="Texture2D" uid="uid://pfogw8v8wb3i" path="res://Sprites/bg_table.png" id="17_dw52x"]
+
+[sub_resource type="GDScript" id="GDScript_12j5o"]
+resource_name = "level"
+script/source = "extends Node2D
+
+@onready var kitchen: Node2D = $Cooking
+@onready var shop: Node2D = $Shop
+
+var current_location: Node2D
+
+
+func _ready() -> void:
+	# Явно задаём стартовую локацию
+	current_location = kitchen
+	kitchen.show()
+	shop.hide()
+
+
+func switch_location() -> void:
+	if current_location == kitchen:
+		kitchen.hide()
+		shop.show()
+		current_location = shop
+	else:
+		shop.hide()
+		kitchen.show()
+		current_location = kitchen
+
+
+# Удобно держать логику текста рядом с состоянием
+func get_switch_button_text() -> String:
+	if current_location == kitchen:
+		return \"В магазин\"
+	else:
+		return \"На кухню\"
+"
+
+[sub_resource type="GDScript" id="GDScript_r8ta2"]
+resource_name = "shop_level_manager"
+script/source = "extends Node2D
+
+
+@export var allowed_customers: Array[CustomerData] = []
+@export var customer_prefab: PackedScene
+var current_customer: Customer
+@onready var global = $\"/root/Global\"
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	spawn_customer()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	$Label2.text = \"Посетителей обслужено: %d/%d\" % [global.served_customers, global.target]
+
+func spawn_customer() -> void:
+	if allowed_customers.is_empty(): return
+	
+	var random_customer = allowed_customers.pick_random()
+	
+	var new_customer = customer_prefab.instantiate() as Customer
+	current_customer = new_customer
+	add_child(new_customer)
+	
+	new_customer.position = Vector2(612.0, 384.0)
+	new_customer.z_index = -5
+	new_customer.initialize(random_customer)
+	new_customer.make_order()
+
+func despawn_customer():
+	current_customer.queue_free()
+	global.served_customers += 1
+	if global.served_customers < global.target:
+		spawn_customer()
+	else:
+		_finish_day()
+
+func propose_dish(dish_name: String) -> void:
+	if current_customer.give_dish(dish_name):
+		despawn_customer()
+
+
+func _finish_day():
+	var path = \"res://Scenes/day_stats.tscn\"
+	get_tree().change_scene_to_file(path)
+"
+
+[sub_resource type="GDScript" id="GDScript_ahihw"]
+resource_name = "day_label"
+script/source = "extends Label
+
+func _ready() -> void:
+	text = \"День %d\" % $\"/root/Global\".current_day
+"
+
+[sub_resource type="GDScript" id="GDScript_fdj0q"]
+resource_name = "order_panel"
+script/source = "extends ColorRect
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func show_up() -> void:
+	visible = true
+
+func set_order(dish_name: String) -> void:
+	$Label2.text = dish_name
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_12j5o"]
+font_size = 33
+
+[sub_resource type="LabelSettings" id="LabelSettings_61ot5"]
+font_size = 39
+
+[sub_resource type="GDScript" id="GDScript_pohj0"]
+resource_name = "intro_day_label"
+script/source = "extends Label
+
+
+func _ready() -> void:
+	var global = $\"/root/Global\"
+	text = \"День %d\" % global.current_day
+"
+
+[sub_resource type="Animation" id="Animation_ow1eo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_k6pkm"]
+resource_name = "fade_out"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1sjcd"]
+_data = {
+&"RESET": SubResource("Animation_ow1eo"),
+&"fade_out": SubResource("Animation_k6pkm")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_nngtn"]
+font_size = 45
+
+[sub_resource type="GDScript" id="GDScript_nngtn"]
+resource_name = "change_location"
+script/source = "extends Button
+
+@export var level_path: NodePath = ^\"/root/Level\"
+@onready var level: Node2D = get_node(level_path)
+
+
+func _ready() -> void:
+	pressed.connect(_on_pressed)
+	_refresh_text()
+
+
+func _on_pressed() -> void:
+	level.switch_location()
+	_refresh_text()
+
+
+func _refresh_text() -> void:
+	text = level.get_switch_button_text()
+"
+
+[node name="Level" type="Node2D" unique_id=1061253637]
+script = SubResource("GDScript_12j5o")
+
+[node name="Cooking" type="Node2D" parent="." unique_id=1921250406]
+script = ExtResource("1_nngtn")
+dish_prefab = ExtResource("2_vofx3")
+filleted_cod_data = ExtResource("3_00k4y")
+filleted_herring_data = ExtResource("4_3a44l")
+dried_herring_data = ExtResource("5_0cmrb")
+
+[node name="Board" type="Sprite2D" parent="Cooking" unique_id=394568500]
+position = Vector2(376.00006, 341)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("6_pnhnk")
+
+[node name="Table" type="Sprite2D" parent="Cooking" unique_id=1459039315]
+self_modulate = Color(0.21176471, 1, 1, 1)
+position = Vector2(1048, 205)
+texture = ExtResource("6_pnhnk")
+
+[node name="Fish2" parent="Cooking/Table" unique_id=332330793 instance=ExtResource("7_24uko")]
+position = Vector2(0, -85)
+preset = ExtResource("8_gf56v")
+
+[node name="Fish3" parent="Cooking/Table" unique_id=1799262239 instance=ExtResource("7_24uko")]
+position = Vector2(0, 65)
+preset = ExtResource("9_6y3s5")
+
+[node name="Knife" parent="Cooking" unique_id=1751208103 instance=ExtResource("10_u0did")]
+position = Vector2(148, 178.00002)
+scale = Vector2(0.455, 0.455)
+
+[node name="Shop" type="Node2D" parent="." unique_id=1380277365]
+visible = false
+script = SubResource("GDScript_r8ta2")
+allowed_customers = Array[ExtResource("11_53r2q")]([ExtResource("12_luodc"), ExtResource("13_1cgv8"), ExtResource("14_hcs0j")])
+customer_prefab = ExtResource("15_t205d")
+
+[node name="MarketBg" type="Sprite2D" parent="Shop" unique_id=230878569]
+z_index = -10
+texture = ExtResource("16_idpk0")
+centered = false
+
+[node name="Customer" parent="Shop" unique_id=1016450117 instance=ExtResource("15_t205d")]
+visible = false
+position = Vector2(612, 384)
+
+[node name="Table" type="Sprite2D" parent="Shop" unique_id=1157319760]
+z_index = -1
+texture = ExtResource("17_dw52x")
+centered = false
+
+[node name="Goods" type="Node2D" parent="Shop" unique_id=229353369]
+
+[node name="ShopDish" parent="Shop/Goods" unique_id=1611219173 instance=ExtResource("2_vofx3")]
+position = Vector2(1071, 591)
+preset = ExtResource("4_3a44l")
+
+[node name="ShopDish2" parent="Shop/Goods" unique_id=591715269 instance=ExtResource("2_vofx3")]
+position = Vector2(659, 587)
+preset = ExtResource("3_00k4y")
+
+[node name="ShopDish3" parent="Shop/Goods" unique_id=1400257408 instance=ExtResource("2_vofx3")]
+position = Vector2(260, 607)
+preset = ExtResource("5_0cmrb")
+
+[node name="Label" type="Label" parent="Shop" unique_id=804918089]
+offset_left = 25.0
+offset_top = 16.0
+offset_right = 95.0
+offset_bottom = 41.0
+text = "День 1"
+script = SubResource("GDScript_ahihw")
+
+[node name="Label2" type="Label" parent="Shop" unique_id=366247987]
+offset_left = 24.0
+offset_top = 43.0
+offset_right = 94.0
+offset_bottom = 68.0
+text = "Посетителей обслужено: 1/9"
+script = SubResource("GDScript_ahihw")
+
+[node name="OrderPanel" type="ColorRect" parent="Shop" unique_id=408499295]
+offset_left = 824.0
+offset_top = 14.0
+offset_right = 1260.0
+offset_bottom = 212.0
+color = Color(0, 0, 0, 0.5176471)
+script = SubResource("GDScript_fdj0q")
+
+[node name="Label" type="Label" parent="Shop/OrderPanel" unique_id=1722593432]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 113.0
+offset_bottom = 58.0
+text = "Заказ"
+label_settings = SubResource("LabelSettings_12j5o")
+
+[node name="Label2" type="Label" parent="Shop/OrderPanel" unique_id=84002286]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 69.0
+offset_right = 171.0
+offset_bottom = 145.0
+text = "dgssdfgsfg"
+
+[node name="ColorRect" type="ColorRect" parent="Shop" unique_id=993824497]
+visible = false
+offset_left = -4.0
+offset_top = -5.0
+offset_right = 1285.0
+offset_bottom = 725.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="Shop/ColorRect" unique_id=1158619120]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Label" type="Label" parent="Shop/ColorRect/CenterContainer" unique_id=1657365971]
+layout_mode = 2
+text = "День 1"
+label_settings = SubResource("LabelSettings_61ot5")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = SubResource("GDScript_pohj0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Shop/ColorRect" unique_id=51465809]
+libraries/ = SubResource("AnimationLibrary_1sjcd")
+autoplay = &"fade_out"
+
+[node name="Label" type="Label" parent="." unique_id=1493317325]
+offset_left = 624.0
+offset_top = 8.0
+offset_right = 822.0
+offset_bottom = 71.0
+text = "12:00 AM"
+label_settings = SubResource("LabelSettings_nngtn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChangeLocation" type="Button" parent="." unique_id=244457812]
+offset_left = 15.0
+offset_top = 654.0
+offset_right = 219.0
+offset_bottom = 712.0
+text = "смена локации"
+script = SubResource("GDScript_nngtn")

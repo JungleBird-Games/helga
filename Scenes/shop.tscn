@@ -144,6 +144,19 @@ _data = {
 &"fade_out": SubResource("Animation_k6pkm")
 }
 
+[sub_resource type="GDScript" id="GDScript_ow1eo"]
+resource_name = "proceed_to_kitchen"
+script/source = "extends Button
+
+
+func _ready():
+	pressed.connect(_load_scene)
+
+func _load_scene():
+	var path = \"res://Scenes/cooking.tscn\"
+	get_tree().change_scene_to_file(path)
+"
+
 [node name="Shop" type="Node2D" unique_id=1380277365]
 script = SubResource("GDScript_r8ta2")
 allowed_customers = Array[ExtResource("1_k6jq0")]([ExtResource("2_s8dlv"), ExtResource("3_tyrku"), ExtResource("4_5xp22")])
@@ -219,6 +232,7 @@ offset_bottom = 145.0
 text = "dgssdfgsfg"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=993824497]
+visible = false
 offset_left = -4.0
 offset_top = -5.0
 offset_right = 1285.0
@@ -242,3 +256,11 @@ script = SubResource("GDScript_pohj0")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=51465809]
 libraries/ = SubResource("AnimationLibrary_1sjcd")
 autoplay = &"fade_out"
+
+[node name="Button" type="Button" parent="." unique_id=213587451]
+offset_left = 1019.0
+offset_top = 665.0
+offset_right = 1269.0
+offset_bottom = 713.0
+text = "go to kitchen"
+script = SubResource("GDScript_ow1eo")

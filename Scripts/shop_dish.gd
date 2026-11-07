@@ -42,4 +42,4 @@ func hide_tip():
 
 func on_dish_clicked(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		$"/root/Shop".propose_dish(dish_name)
+		$"/root/Level/Shop".propose_dish(dish_name)

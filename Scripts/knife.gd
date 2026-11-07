@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func on_knife_clicked(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		$"/root/Cooking".fillet_current_fish()
+		$"/root/Level/Cooking".fillet_current_fish()
 
 func show_tip():
 	tip_label.visible = true

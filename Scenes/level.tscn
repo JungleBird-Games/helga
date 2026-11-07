@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://cfp1eab06vojy" path="res://customer.tscn" id="15_t205d"]
 [ext_resource type="Texture2D" uid="uid://dv17ky5wwgivm" path="res://Sprites/bg.png" id="16_idpk0"]
 [ext_resource type="Texture2D" uid="uid://pfogw8v8wb3i" path="res://Sprites/bg_table.png" id="17_dw52x"]
+[ext_resource type="Script" uid="uid://c5ukm8cfwwgkl" path="res://Scripts/Runtime/inventory_bar.gd" id="18_vofx3"]
 
 [sub_resource type="GDScript" id="GDScript_12j5o"]
 resource_name = "level"
@@ -33,6 +34,16 @@ func _ready() -> void:
 	current_location = kitchen
 	kitchen.show()
 	shop.hide()
+	
+	var inv := PlayerInventory.inventory
+	var cod := ItemDB.get_def(&\"cod\")
+	var herring := ItemDB.get_def(&\"herring\")
+	if cod != null:
+		inv.add(ItemInstance.new(cod, &\"raw\", 3))
+		inv.add(ItemInstance.new(cod, &\"cooked\", 1))
+	if herring != null:
+		inv.add(ItemInstance.new(herring, &\"raw\", 5))
+		inv.add(ItemInstance.new(herring, &\"burnt\", 2))
 
 
 func switch_location() -> void:
@@ -227,6 +238,7 @@ scale = Vector2(0.35, 0.35)
 texture = ExtResource("6_pnhnk")
 
 [node name="Table" type="Sprite2D" parent="Cooking" unique_id=1459039315]
+visible = false
 self_modulate = Color(0.21176471, 1, 1, 1)
 position = Vector2(1048, 205)
 texture = ExtResource("6_pnhnk")
@@ -345,6 +357,7 @@ libraries/ = SubResource("AnimationLibrary_1sjcd")
 autoplay = &"fade_out"
 
 [node name="Label" type="Label" parent="." unique_id=1493317325]
+visible = false
 offset_left = 624.0
 offset_top = 8.0
 offset_right = 822.0
@@ -361,3 +374,11 @@ offset_right = 219.0
 offset_bottom = 712.0
 text = "смена локации"
 script = SubResource("GDScript_nngtn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=476514368]
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer" unique_id=1787843094]
+offset_left = 645.0
+offset_right = 1280.0
+offset_bottom = 720.0
+script = ExtResource("18_vofx3")

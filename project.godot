@@ -18,7 +18,11 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+ItemDB="*uid://c36yg37tr53r7"
+TestItems="*uid://dx3iquiievs6g"
+PlayerInventory="*uid://ngslh3giortd"
 Global="*uid://dprj1qjyngjh8"
+CraftingSystem="*uid://bfa6ysd75x4fs"
 
 [display]
 

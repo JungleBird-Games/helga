@@ -222,6 +222,26 @@ func _refresh_text() -> void:
 	text = level.get_switch_button_text()
 "
 
+[sub_resource type="GDScript" id="GDScript_61ot5"]
+resource_name = "cutting_board"
+script/source = "extends Panel
+
+@export var slot_count: int = 1
+
+var board_inventory: Inventory
+
+func _ready() -> void:
+	board_inventory = Inventory.new(slot_count)
+	var bar: InventoryBar = get_node_or_null(\"InventoryBar\")
+	if bar == null:
+		push_warning(\"CuttingBoard: child 'InventoryBar' not found\")
+		return
+	bar.inventory_ref = board_inventory
+	bar.slot_count = slot_count
+	bar.columns_count = 1
+	bar.single_unit_on_receive = true
+"
+
 [node name="Level" type="Node2D" unique_id=1061253637]
 script = SubResource("GDScript_12j5o")
 
@@ -382,3 +402,21 @@ offset_left = 645.0
 offset_right = 1280.0
 offset_bottom = 720.0
 script = ExtResource("18_vofx3")
+
+[node name="CuttingBoard" type="Panel" parent="CanvasLayer" unique_id=2009806068]
+offset_left = 277.0
+offset_top = 256.0
+offset_right = 477.0
+offset_bottom = 535.0
+script = SubResource("GDScript_61ot5")
+slot_count = null
+
+[node name="InventoryBar" type="GridContainer" parent="CanvasLayer/CuttingBoard" unique_id=366712841]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 9.0
+offset_right = 185.0
+offset_bottom = 182.0
+script = ExtResource("18_vofx3")
+slot_count = 1
+single_unit_on_receive = true

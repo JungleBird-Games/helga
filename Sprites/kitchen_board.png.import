@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cg4uwi88lphr4"
-path="res://.godot/imported/kitchen_board.png-7c09373a313783f475b182dbf35af0eb.ctex"
+path="res://.godot/imported/kitchen_board.png-0bca6f5a85ee90608652f47c7b77bd31.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/kitchen_board.png"
-dest_files=["res://.godot/imported/kitchen_board.png-7c09373a313783f475b182dbf35af0eb.ctex"]
+source_file="res://sprites/kitchen_board.png"
+dest_files=["res://.godot/imported/kitchen_board.png-0bca6f5a85ee90608652f47c7b77bd31.ctex"]
 
 [params]
 

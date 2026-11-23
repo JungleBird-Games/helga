@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8mq2xymt81s2"
-path="res://.godot/imported/dried_herring.png-804c76ebeb956b80de98ffa2e9b2635e.ctex"
+path="res://.godot/imported/dried_herring.png-52851c18e9492cd37bd67beb2ca2862f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/dishes/dried_herring.png"
-dest_files=["res://.godot/imported/dried_herring.png-804c76ebeb956b80de98ffa2e9b2635e.ctex"]
+source_file="res://sprites/dishes/dried_herring.png"
+dest_files=["res://.godot/imported/dried_herring.png-52851c18e9492cd37bd67beb2ca2862f.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cww6owehofydf"
-path="res://.godot/imported/cod_chop.png-0c05fe26828e07770d3ba504f98bc332.ctex"
+path="res://.godot/imported/cod_chop.png-30b81953e3241a4d3bcdef9ab33f1d3c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/cod_chop.png"
-dest_files=["res://.godot/imported/cod_chop.png-0c05fe26828e07770d3ba504f98bc332.ctex"]
+source_file="res://sprites/cod_chop.png"
+dest_files=["res://.godot/imported/cod_chop.png-30b81953e3241a4d3bcdef9ab33f1d3c.ctex"]
 
 [params]
 

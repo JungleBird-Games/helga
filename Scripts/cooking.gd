@@ -1,50 +1,48 @@
 class_name Cooking
 extends Node2D
 
-@export var dish_prefab: PackedScene
-@export var filleted_cod_data: DishData
-@export var filleted_herring_data : DishData
-@export var dried_herring_data : DishData
 
-#@onready var cutting_board: Sprite2D = $Sprite2D
-#@onready var countertop: Sprite2D = $Sprite2D2
+@export var starting_items: Array[ItemDef] = []
 
-var current_fish: Fish
+@onready var cutting_board: CraftingStation = $Stations/CuttingBoard
+@onready var cutting_board_view: CraftingStationPanel = $StationScreens/CuttingBoardScreen/CraftingStationPanel
+@onready var cutting_board_screen: CanvasLayer = $StationScreens/CuttingBoardScreen
 
-@onready var board: Sprite2D = $Board
-@onready var table: Sprite2D = $Table
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	pass # Replace with function body.
-
-func put_fish_on_board(fish_to_put: Fish) -> void:
-	if current_fish:
-		current_fish.reparent(table)
+	# Настройка разделочной доски
+	cutting_board.name = "Разделочная доска"
+	cutting_board.input_slot_count = 3
+	cutting_board_view.configure(cutting_board)
+	(cutting_board_screen.get_node("CloseButton") as Button).pressed.connect(
+		func(): _hide_screen(cutting_board_screen)
+	)
+	$CuttingBoardButton.pressed.connect(
+		func(): _show_screen(cutting_board_screen)
+	)
 	
-	current_fish = fish_to_put
-	current_fish.reparent(board)
-	current_fish.position = Vector2(0, 165)
-	current_fish.rotation_degrees = 77.0
+	# Настройка инвентаря
+	for item in starting_items:
+		if item != null:
+			Game.inventory.add_item(item, 1)
+	var inventory_panel = $StationScreens/InventoryScreen/InventoryPanel
+	inventory_panel.configure(
+		Game.inventory,
+		"Инвентарь",
+		5
+	)
+	$StationScreens/InventoryScreen/CloseButton.pressed.connect(
+		func(): _hide_screen($StationScreens/InventoryScreen)
+	)
+	$InventoryButton.pressed.connect(
+		func(): _show_screen($StationScreens/InventoryScreen)
+	)
 
-	_update_table()
 
-func fillet_current_fish() -> void:
-	current_fish.queue_free()
-	var new_dish: ShopDish
-	new_dish = dish_prefab.instantiate() as ShopDish
-	board.add_child(new_dish)
-	#if current_fish.name == "Cod":
-	new_dish.preset = filleted_cod_data
-	new_dish.initialize()
-	new_dish.position = Vector2(0, 165)
-	new_dish.rotation_degrees = 77
+func _show_screen(screen: CanvasLayer):
+	screen.show()
 
-func _update_table():
-	var i = 0
-	for fish in table.get_children():
-	#for fish: Fish in fishes_on_board:
-		fish.position.x = 0.0
-		fish.position.y = -85 + 150 * i 
-		fish.rotation_degrees = 0
-		i += 1
+
+func _hide_screen(screen: CanvasLayer):
+	screen.hide()

@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://dso82r4mn8cg5"]
 
 [ext_resource type="Script" uid="uid://q0fq81b56vb6" path="res://scripts/cooking.gd" id="1_jhubm"]
-[ext_resource type="Texture2D" uid="uid://cg4uwi88lphr4" path="res://Sprites/kitchen_board.png" id="1_v6t1i"]
-[ext_resource type="PackedScene" uid="uid://cukofpbgl7fox" path="res://shop_dish.tscn" id="2_7w5j8"]
+[ext_resource type="Texture2D" uid="uid://cg4uwi88lphr4" path="res://sprites/kitchen_board.png" id="1_v6t1i"]
+[ext_resource type="PackedScene" uid="uid://cukofpbgl7fox" path="res://scenes/shop_dish.tscn" id="2_7w5j8"]
 [ext_resource type="Resource" uid="uid://bfxkfu252l4pg" path="res://data/Dishes/filleted_cod.tres" id="3_5t8r7"]
-[ext_resource type="PackedScene" uid="uid://evrwxkpvauno" path="res://Scenes/fish.tscn" id="3_kqqjs"]
+[ext_resource type="PackedScene" uid="uid://evrwxkpvauno" path="res://scenes/fish.tscn" id="3_kqqjs"]
 [ext_resource type="Resource" uid="uid://rabrbcroc2tl" path="res://data/Dishes/filleted_herring.tres" id="4_8l6gq"]
 [ext_resource type="Resource" uid="uid://b7eqjonqlxpw0" path="res://data/Fish/cod.tres" id="4_jhubm"]
 [ext_resource type="Resource" uid="uid://u2rns0rcg1ma" path="res://data/Dishes/dried_herring.tres" id="5_jba1e"]
 [ext_resource type="Resource" uid="uid://7w0ocyi2i7j4" path="res://data/Fish/herring.tres" id="6_7w5j8"]
-[ext_resource type="PackedScene" uid="uid://caeyth671tl3f" path="res://Scenes/knife.tscn" id="10_8l6gq"]
+[ext_resource type="PackedScene" uid="uid://caeyth671tl3f" path="res://scenes/knife.tscn" id="10_8l6gq"]
 
 [sub_resource type="GDScript" id="GDScript_8l6gq"]
 resource_name = "go_to_shop"

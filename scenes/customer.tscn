@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cfp1eab06vojy"]
 
-[ext_resource type="Script" uid="uid://vhh0hksdaf6e" path="res://Scripts/customer.gd" id="1_r8ta2"]
-[ext_resource type="Texture2D" uid="uid://cofder1xcsg2o" path="res://Sprites/customers/johannes.png" id="2_f7asb"]
+[ext_resource type="Script" uid="uid://vhh0hksdaf6e" path="res://scripts/customer.gd" id="1_r8ta2"]
+[ext_resource type="Texture2D" uid="uid://cofder1xcsg2o" path="res://sprites/customers/johannes.png" id="2_f7asb"]
 
 [sub_resource type="Animation" id="Animation_r8ta2"]
 length = 0.001

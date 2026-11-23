@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cukofpbgl7fox"]
 
-[ext_resource type="Script" uid="uid://cpus3fykwxw3x" path="res://Scripts/shop_dish.gd" id="1_ytd4m"]
-[ext_resource type="Texture2D" uid="uid://cp21vqkfthf20" path="res://Sprites/dishes/filleted_cod.png" id="2_ytd4m"]
+[ext_resource type="Script" uid="uid://cpus3fykwxw3x" path="res://scripts/shop_dish.gd" id="1_ytd4m"]
+[ext_resource type="Texture2D" uid="uid://cp21vqkfthf20" path="res://sprites/dishes/filleted_cod.png" id="2_ytd4m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_12j5o"]
 size = Vector2(382, 104)

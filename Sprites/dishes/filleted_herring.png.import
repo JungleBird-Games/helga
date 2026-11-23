@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2kabtnfin6aa"
-path="res://.godot/imported/filleted_herring.png-35ed5cfeb2bd067ab5d8212c0106d743.ctex"
+path="res://.godot/imported/filleted_herring.png-c647698172869f2ef49d911a94692405.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/dishes/filleted_herring.png"
-dest_files=["res://.godot/imported/filleted_herring.png-35ed5cfeb2bd067ab5d8212c0106d743.ctex"]
+source_file="res://sprites/dishes/filleted_herring.png"
+dest_files=["res://.godot/imported/filleted_herring.png-c647698172869f2ef49d911a94692405.ctex"]
 
 [params]
 

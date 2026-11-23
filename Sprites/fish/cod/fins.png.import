@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctgwc3t7q684p"
-path="res://.godot/imported/fins.png-5ca5a9ae001035bd39927037ebcc10c5.ctex"
+path="res://.godot/imported/fins.png-ee137d6445af30084ea38c2ad0a935ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/fish/cod/fins.png"
-dest_files=["res://.godot/imported/fins.png-5ca5a9ae001035bd39927037ebcc10c5.ctex"]
+source_file="res://sprites/fish/cod/fins.png"
+dest_files=["res://.godot/imported/fins.png-ee137d6445af30084ea38c2ad0a935ec.ctex"]
 
 [params]
 

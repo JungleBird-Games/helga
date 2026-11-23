@@ -1,24 +1,27 @@
 class_name Customer
 extends Node
 
-signal served(correct: bool, item: ItemDef)
+signal served(correct: bool, item: ItemDef, attitude: int)
 
-@export var requested_item: ItemDef
+@export var customer_def: CustomerDef
+
+var attitude: int = 50
 var is_served: bool = false
 
-## Возвращает true, если клиент обработал передачу предмета.
-## Предмет забирается и при правильном, и при неправильном заказе.
-func receive_item(item: ItemDef) -> bool:
-	if is_served or item == null or requested_item == null:
-		return false
+func _ready() -> void:
+	if customer_def != null:
+		attitude = customer_def.starting_attitude
 
+## Клиент забирает предмет в любом случае. Деньги начисляются только за верный заказ.
+func receive_item(item: ItemDef) -> bool:
+	if is_served or item == null or customer_def == null or customer_def.requested_item == null:
+		return false
 	is_served = true
-	var correct := item.id == requested_item.id
+	var correct := item.id == customer_def.requested_item.id
 	if correct:
 		Game.add_money(item.sell_price)
-		Game.change_reputation(Game.reputation_reward)
+		attitude = clampi(attitude + customer_def.correct_order_attitude_change, 0, 100)
 	else:
-		Game.change_reputation(-Game.reputation_penalty)
-
-	served.emit(correct, item)
+		attitude = clampi(attitude - customer_def.wrong_order_attitude_change, 0, 100)
+	served.emit(correct, item, attitude)
 	return true

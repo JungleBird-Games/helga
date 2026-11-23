@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dmijqshwup52t"]
 
-[ext_resource type="Texture2D" uid="uid://bohvrb1sg1xt0" path="res://Sprites/paper.png" id="1_yvda1"]
+[ext_resource type="Texture2D" uid="uid://bohvrb1sg1xt0" path="res://sprites/paper.png" id="1_yvda1"]
 
 [sub_resource type="GDScript" id="GDScript_2qlew"]
 resource_name = "day_stats_level_manager"

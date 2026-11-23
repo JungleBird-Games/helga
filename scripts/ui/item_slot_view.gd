@@ -48,30 +48,48 @@ func refresh() -> void:
 		return
 	_icon.texture = item.icon
 	var amount := container.get_amount(slot_index)
-	_label.text = item.display_name + (" ×%d" % amount if amount > 1 else "")
+	_label.text = "%s  ×%d" % [item.display_name, amount]
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
-	if container == null:
+	if container == null or container.locked:
 		return null
-	var item := container.get_item(slot_index)
-	if item == null:
+	var amount := container.get_amount(slot_index)
+	if amount <= 0:
 		return null
+	return _make_drag_data(amount)
+
+## ПКМ начинает перетаскивание ровно одного предмета из стопки.
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		if container == null or container.locked or container.get_amount(slot_index) <= 0:
+			return
+		force_drag(_make_drag_data(1), _make_preview())
+		accept_event()
+
+func _make_drag_data(amount: int) -> Dictionary:
+	return {"source": container, "index": slot_index, "amount": amount}
+
+func _make_preview() -> Control:
 	var preview := Label.new()
-	preview.text = item.display_name
-	set_drag_preview(preview)
-	return {"source": container, "index": slot_index}
+	var item := container.get_item(slot_index)
+	preview.text = item.display_name if item != null else "Предмет"
+	preview.add_theme_color_override("font_color", Color.WHITE)
+	preview.add_theme_color_override("font_shadow_color", Color.BLACK)
+	preview.add_theme_constant_override("shadow_offset_x", 1)
+	preview.add_theme_constant_override("shadow_offset_y", 1)
+	return preview
 
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
-	if not allow_drop or container == null or typeof(data) != TYPE_DICTIONARY:
+	if not allow_drop or container == null or container.locked or typeof(data) != TYPE_DICTIONARY:
 		return false
-	if not data.has("source") or not data.has("index"):
+	if not data.has("source") or not data.has("index") or not data.has("amount"):
 		return false
 	var source: SlotContainer = data["source"]
 	if source == null or source == container:
 		return false
-	var item: ItemDef = source.get_item(int(data["index"]))
-	return item != null and container.can_receive(item, source.get_amount(int(data["index"])), slot_index)
+	var item := source.get_item(int(data["index"]))
+	return item != null and container.can_receive(item, int(data["amount"]), slot_index)
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	var source: SlotContainer = data["source"]
-	source.transfer_to(int(data["index"]), container, slot_index)
+	source.transfer_to(int(data["index"]), container, slot_index, int(data["amount"]))

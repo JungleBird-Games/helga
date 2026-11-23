@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2vep86cmwail"
-path="res://.godot/imported/herring_burnt.png-86e1c5e9c257242e17a163a0a0ee21de.ctex"
+path="res://.godot/imported/herring_burnt.png-04f1de9745d04ad00664a3b47beeda39.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/herring_burnt.png"
-dest_files=["res://.godot/imported/herring_burnt.png-86e1c5e9c257242e17a163a0a0ee21de.ctex"]
+source_file="res://sprites/herring_burnt.png"
+dest_files=["res://.godot/imported/herring_burnt.png-04f1de9745d04ad00664a3b47beeda39.ctex"]
 
 [params]
 

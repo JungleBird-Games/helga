@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://caeyth671tl3f"]
 
-[ext_resource type="Script" uid="uid://dme6okek2gfsq" path="res://Scripts/knife.gd" id="1_k4pir"]
-[ext_resource type="Texture2D" uid="uid://bu1tjefff8cpe" path="res://Sprites/knife.png" id="1_rq4os"]
+[ext_resource type="Script" uid="uid://dme6okek2gfsq" path="res://scripts/knife.gd" id="1_k4pir"]
+[ext_resource type="Texture2D" uid="uid://bu1tjefff8cpe" path="res://sprites/knife.png" id="1_rq4os"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jba1e"]
 size = Vector2(251, 239)

@@ -1,51 +1,52 @@
 [gd_scene format=3 uid="uid://bscfm032n010h"]
 
 [ext_resource type="Script" uid="uid://q0fq81b56vb6" path="res://scripts/cooking.gd" id="1_nngtn"]
-[ext_resource type="PackedScene" uid="uid://cukofpbgl7fox" path="res://shop_dish.tscn" id="2_vofx3"]
-[ext_resource type="Resource" uid="uid://bfxkfu252l4pg" path="res://data/Dishes/filleted_cod.tres" id="3_00k4y"]
-[ext_resource type="Resource" uid="uid://rabrbcroc2tl" path="res://data/Dishes/filleted_herring.tres" id="4_3a44l"]
-[ext_resource type="Resource" uid="uid://u2rns0rcg1ma" path="res://data/Dishes/dried_herring.tres" id="5_0cmrb"]
-[ext_resource type="Texture2D" uid="uid://cg4uwi88lphr4" path="res://Sprites/kitchen_board.png" id="6_pnhnk"]
-[ext_resource type="PackedScene" uid="uid://evrwxkpvauno" path="res://Scenes/fish.tscn" id="7_24uko"]
-[ext_resource type="Resource" uid="uid://b7eqjonqlxpw0" path="res://data/Fish/cod.tres" id="8_gf56v"]
-[ext_resource type="Resource" uid="uid://7w0ocyi2i7j4" path="res://data/Fish/herring.tres" id="9_6y3s5"]
-[ext_resource type="PackedScene" uid="uid://caeyth671tl3f" path="res://Scenes/knife.tscn" id="10_u0did"]
-[ext_resource type="Script" uid="uid://cfkwo7ollujh3" path="res://data/Customers/customer_data.gd" id="11_53r2q"]
-[ext_resource type="Resource" uid="uid://x6d20yad7m3r" path="res://data/Customers/customer_petra.tres" id="12_luodc"]
-[ext_resource type="Resource" uid="uid://bxdrcvgbq0vk0" path="res://data/Customers/customer_teimo.tres" id="13_1cgv8"]
-[ext_resource type="Resource" uid="uid://dpl7qe8uv6be" path="res://data/Customers/customer_johannes.tres" id="14_hcs0j"]
-[ext_resource type="PackedScene" uid="uid://cfp1eab06vojy" path="res://customer.tscn" id="15_t205d"]
-[ext_resource type="Texture2D" uid="uid://dv17ky5wwgivm" path="res://Sprites/bg.png" id="16_idpk0"]
-[ext_resource type="Texture2D" uid="uid://pfogw8v8wb3i" path="res://Sprites/bg_table.png" id="17_dw52x"]
-[ext_resource type="Script" uid="uid://c5ukm8cfwwgkl" path="res://scripts/Runtime/inventory_bar.gd" id="18_vofx3"]
+[ext_resource type="Script" uid="uid://bml2xgpbh251c" path="res://scripts/items/item_def.gd" id="2_cmcjb"]
+[ext_resource type="Resource" uid="uid://v31gjvhivvcw" path="res://data/items/water.tres" id="3_556r4"]
+[ext_resource type="Resource" uid="uid://c7xtxb0al3o7b" path="res://data/items/raw_potato.tres" id="4_7agi7"]
+[ext_resource type="Resource" uid="uid://bkgoafcll3qrh" path="res://data/items/boiled_potato.tres" id="5_kih21"]
+[ext_resource type="Texture2D" uid="uid://cg4uwi88lphr4" path="res://sprites/kitchen_board.png" id="6_pnhnk"]
+[ext_resource type="Script" uid="uid://cfkwo7ollujh3" path="res://data/customers/customer_data.gd" id="11_53r2q"]
+[ext_resource type="Script" uid="uid://2x0qewwtn4aw" path="res://scripts/crafting/crafting_station.gd" id="11_82cfe"]
+[ext_resource type="Script" uid="uid://lc4d277ubnq6" path="res://scripts/ui/crafting_station_panel.gd" id="12_8gofh"]
+[ext_resource type="Texture2D" uid="uid://dfbmeapnpw0tr" path="res://sprites/crafting_stations/cutting_board.jpg" id="12_gunhw"]
+[ext_resource type="Resource" uid="uid://x6d20yad7m3r" path="res://data/customers/customer_petra.tres" id="12_luodc"]
+[ext_resource type="Resource" uid="uid://bxdrcvgbq0vk0" path="res://data/customers/customer_teimo.tres" id="13_1cgv8"]
+[ext_resource type="Texture2D" uid="uid://puc2e0ehytm1" path="res://sprites/crafting_stations/kitchen.jpg" id="13_8gofh"]
+[ext_resource type="Texture2D" uid="uid://dpf4qprhypvtg" path="res://sprites/crafting_stations/fridge.jpg" id="14_5k0ak"]
+[ext_resource type="Resource" uid="uid://dpl7qe8uv6be" path="res://data/customers/customer_johannes.tres" id="14_hcs0j"]
+[ext_resource type="Texture2D" uid="uid://bbqwdogxhlmhs" path="res://sprites/fridge.png" id="14_pqd0y"]
+[ext_resource type="PackedScene" uid="uid://cfp1eab06vojy" path="res://scenes/customer.tscn" id="15_t205d"]
+[ext_resource type="Texture2D" uid="uid://dv17ky5wwgivm" path="res://sprites/bg.png" id="16_idpk0"]
+[ext_resource type="Texture2D" uid="uid://pfogw8v8wb3i" path="res://sprites/bg_table.png" id="17_dw52x"]
+[ext_resource type="Script" uid="uid://cfw3y81s6i8rw" path="res://scripts/ui/slot_container_panel.gd" id="21_h6wmr"]
 
 [sub_resource type="GDScript" id="GDScript_12j5o"]
 resource_name = "level"
 script/source = "extends Node2D
 
+
 @onready var kitchen: Node2D = $Cooking
 @onready var shop: Node2D = $Shop
+@onready var hand_panel = $PersistentHUD/HandPanel
 
 var current_location: Node2D
 
 
 func _ready() -> void:
-	# Явно задаём стартовую локацию
+	# Задаём стартовую локацию
 	current_location = kitchen
 	kitchen.show()
 	shop.hide()
 	
-	var inv := PlayerInventory.inventory
-	var cod := ItemDB.get_def(&\"cod\")
-	var herring := ItemDB.get_def(&\"herring\")
-	if cod != null:
-		inv.add(ItemInstance.new(cod, &\"raw\", 3))
-		inv.add(ItemInstance.new(cod, &\"cooked\", 1))
-	if herring != null:
-		inv.add(ItemInstance.new(herring, &\"raw\", 5))
-		inv.add(ItemInstance.new(herring, &\"burnt\", 2))
+	hand_panel.configure(
+		Game.hand,
+		\"Рука\",
+		3
+	)
 
 
+# Смена текущей локации
 func switch_location() -> void:
 	if current_location == kitchen:
 		kitchen.hide()
@@ -57,7 +58,7 @@ func switch_location() -> void:
 		current_location = kitchen
 
 
-# Удобно держать логику текста рядом с состоянием
+# Получение текста кнопки переключения локации в зависимости от текущего состояния
 func get_switch_button_text() -> String:
 	if current_location == kitchen:
 		return \"В магазин\"
@@ -84,18 +85,19 @@ func _process(delta: float) -> void:
 	$Label2.text = \"Посетителей обслужено: %d/%d\" % [global.served_customers, global.target]
 
 func spawn_customer() -> void:
-	if allowed_customers.is_empty(): return
-	
-	var random_customer = allowed_customers.pick_random()
-	
-	var new_customer = customer_prefab.instantiate() as Customer
-	current_customer = new_customer
-	add_child(new_customer)
-	
-	new_customer.position = Vector2(612.0, 384.0)
-	new_customer.z_index = -5
-	new_customer.initialize(random_customer)
-	new_customer.make_order()
+	pass
+	#if allowed_customers.is_empty(): return
+	#
+	#var random_customer = allowed_customers.pick_random()
+	#
+	#var new_customer = customer_prefab.instantiate() as Customer
+	#current_customer = new_customer
+	#add_child(new_customer)
+	#
+	#new_customer.position = Vector2(612.0, 384.0)
+	#new_customer.z_index = -5
+	#new_customer.initialize(random_customer)
+	#new_customer.make_order()
 
 func despawn_customer():
 	current_customer.queue_free()
@@ -197,12 +199,10 @@ _data = {
 &"fade_out": SubResource("Animation_k6pkm")
 }
 
-[sub_resource type="LabelSettings" id="LabelSettings_nngtn"]
-font_size = 45
-
 [sub_resource type="GDScript" id="GDScript_nngtn"]
 resource_name = "change_location"
 script/source = "extends Button
+
 
 @export var level_path: NodePath = ^\"/root/Level\"
 @onready var level: Node2D = get_node(level_path)
@@ -218,65 +218,117 @@ func _on_pressed() -> void:
 	_refresh_text()
 
 
+# Обновление отображаемого текста
 func _refresh_text() -> void:
 	text = level.get_switch_button_text()
 "
 
-[sub_resource type="GDScript" id="GDScript_61ot5"]
-resource_name = "cutting_board"
-script/source = "extends Panel
-
-@export var slot_count: int = 1
-
-var board_inventory: Inventory
-
-func _ready() -> void:
-	board_inventory = Inventory.new(slot_count)
-	var bar: InventoryBar = get_node_or_null(\"InventoryBar\")
-	if bar == null:
-		push_warning(\"CuttingBoard: child 'InventoryBar' not found\")
-		return
-	bar.inventory_ref = board_inventory
-	bar.slot_count = slot_count
-	bar.columns_count = 1
-	bar.single_unit_on_receive = true
-"
+[sub_resource type="LabelSettings" id="LabelSettings_nngtn"]
+font_size = 45
 
 [node name="Level" type="Node2D" unique_id=1061253637]
 script = SubResource("GDScript_12j5o")
 
 [node name="Cooking" type="Node2D" parent="." unique_id=1921250406]
-script = ExtResource("1_nngtn")
-dish_prefab = ExtResource("2_vofx3")
-filleted_cod_data = ExtResource("3_00k4y")
-filleted_herring_data = ExtResource("4_3a44l")
-dried_herring_data = ExtResource("5_0cmrb")
-
-[node name="Board" type="Sprite2D" parent="Cooking" unique_id=394568500]
-position = Vector2(376.00006, 341)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("6_pnhnk")
-
-[node name="Table" type="Sprite2D" parent="Cooking" unique_id=1459039315]
 visible = false
-self_modulate = Color(0.21176471, 1, 1, 1)
-position = Vector2(1048, 205)
-texture = ExtResource("6_pnhnk")
+script = ExtResource("1_nngtn")
+starting_items = Array[ExtResource("2_cmcjb")]([ExtResource("3_556r4"), ExtResource("4_7agi7"), ExtResource("5_kih21"), ExtResource("3_556r4")])
 
-[node name="Fish2" parent="Cooking/Table" unique_id=332330793 instance=ExtResource("7_24uko")]
-position = Vector2(0, -85)
-preset = ExtResource("8_gf56v")
+[node name="TextureRect" type="TextureRect" parent="Cooking" unique_id=327495453]
+self_modulate = Color(1, 1, 1, 0.5137255)
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("13_8gofh")
 
-[node name="Fish3" parent="Cooking/Table" unique_id=1799262239 instance=ExtResource("7_24uko")]
-position = Vector2(0, 65)
-preset = ExtResource("9_6y3s5")
+[node name="Stations" type="Node" parent="Cooking" unique_id=1355866902]
 
-[node name="Knife" parent="Cooking" unique_id=1751208103 instance=ExtResource("10_u0did")]
-position = Vector2(148, 178.00002)
-scale = Vector2(0.455, 0.455)
+[node name="CuttingBoard" type="Node" parent="Cooking/Stations" unique_id=2101592655]
+script = ExtResource("11_82cfe")
+metadata/_custom_type_script = "uid://2x0qewwtn4aw"
+
+[node name="StationScreens" type="Node" parent="Cooking" unique_id=38715876]
+
+[node name="CuttingBoardScreen" type="CanvasLayer" parent="Cooking/StationScreens" unique_id=542982928]
+visible = false
+
+[node name="Background" type="TextureRect" parent="Cooking/StationScreens/CuttingBoardScreen" unique_id=325102861]
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("12_gunhw")
+
+[node name="CloseButton" type="Button" parent="Cooking/StationScreens/CuttingBoardScreen" unique_id=1084897727]
+offset_left = 1114.0
+offset_top = 27.0
+offset_right = 1243.0
+offset_bottom = 83.0
+text = "Закрыть"
+
+[node name="CraftingStationPanel" type="PanelContainer" parent="Cooking/StationScreens/CuttingBoardScreen" unique_id=615265619]
+offset_left = 459.0
+offset_top = 192.0
+offset_right = 978.0
+offset_bottom = 550.0
+script = ExtResource("12_8gofh")
+metadata/_custom_type_script = "uid://lc4d277ubnq6"
+
+[node name="InventoryScreen" type="CanvasLayer" parent="Cooking/StationScreens" unique_id=1390272703]
+visible = false
+
+[node name="Background" type="TextureRect" parent="Cooking/StationScreens/InventoryScreen" unique_id=2015142027]
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("14_5k0ak")
+
+[node name="CloseButton" type="Button" parent="Cooking/StationScreens/InventoryScreen" unique_id=377085737]
+offset_left = 1114.0
+offset_top = 27.0
+offset_right = 1243.0
+offset_bottom = 83.0
+text = "Закрыть"
+
+[node name="InventoryPanel" type="VBoxContainer" parent="Cooking/StationScreens/InventoryScreen" unique_id=882370496]
+offset_left = 400.0
+offset_top = 164.0
+offset_right = 1201.0
+offset_bottom = 666.0
+script = ExtResource("21_h6wmr")
+metadata/_custom_type_script = "uid://cfw3y81s6i8rw"
+
+[node name="Label" type="Label" parent="Cooking" unique_id=1451190]
+offset_left = 223.00002
+offset_top = 184.0
+offset_right = 379.0
+offset_bottom = 207.0
+text = "Разделочная доска"
+
+[node name="CuttingBoardButton" type="TextureButton" parent="Cooking" unique_id=886381397]
+offset_left = 177.0
+offset_top = 324.0
+offset_right = 287.0
+offset_bottom = 521.6615
+rotation = -1.4503686
+texture_normal = ExtResource("6_pnhnk")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label2" type="Label" parent="Cooking" unique_id=462243506]
+offset_left = 965.0
+offset_top = 184.0
+offset_right = 1121.0
+offset_bottom = 207.0
+text = "Инвентарь"
+horizontal_alignment = 1
+
+[node name="InventoryButton" type="TextureButton" parent="Cooking" unique_id=555991282]
+offset_left = 943.0
+offset_top = 220.0
+offset_right = 1139.0
+offset_bottom = 430.25458
+texture_normal = ExtResource("14_pqd0y")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Shop" type="Node2D" parent="." unique_id=1380277365]
-visible = false
 script = SubResource("GDScript_r8ta2")
 allowed_customers = Array[ExtResource("11_53r2q")]([ExtResource("12_luodc"), ExtResource("13_1cgv8"), ExtResource("14_hcs0j")])
 customer_prefab = ExtResource("15_t205d")
@@ -286,42 +338,24 @@ z_index = -10
 texture = ExtResource("16_idpk0")
 centered = false
 
-[node name="Customer" parent="Shop" unique_id=1016450117 instance=ExtResource("15_t205d")]
-visible = false
-position = Vector2(612, 384)
-
 [node name="Table" type="Sprite2D" parent="Shop" unique_id=1157319760]
 z_index = -1
 texture = ExtResource("17_dw52x")
 centered = false
 
-[node name="Goods" type="Node2D" parent="Shop" unique_id=229353369]
-
-[node name="ShopDish" parent="Shop/Goods" unique_id=1611219173 instance=ExtResource("2_vofx3")]
-position = Vector2(1071, 591)
-preset = ExtResource("4_3a44l")
-
-[node name="ShopDish2" parent="Shop/Goods" unique_id=591715269 instance=ExtResource("2_vofx3")]
-position = Vector2(659, 587)
-preset = ExtResource("3_00k4y")
-
-[node name="ShopDish3" parent="Shop/Goods" unique_id=1400257408 instance=ExtResource("2_vofx3")]
-position = Vector2(260, 607)
-preset = ExtResource("5_0cmrb")
-
 [node name="Label" type="Label" parent="Shop" unique_id=804918089]
-offset_left = 25.0
-offset_top = 16.0
-offset_right = 95.0
-offset_bottom = 41.0
+offset_left = 550.0
+offset_top = 20.0
+offset_right = 620.0
+offset_bottom = 45.0
 text = "День 1"
 script = SubResource("GDScript_ahihw")
 
 [node name="Label2" type="Label" parent="Shop" unique_id=366247987]
-offset_left = 24.0
-offset_top = 43.0
-offset_right = 94.0
-offset_bottom = 68.0
+offset_left = 549.0
+offset_top = 47.0
+offset_right = 780.0
+offset_bottom = 72.0
 text = "Посетителей обслужено: 1/9"
 script = SubResource("GDScript_ahihw")
 
@@ -376,7 +410,24 @@ script = SubResource("GDScript_pohj0")
 libraries/ = SubResource("AnimationLibrary_1sjcd")
 autoplay = &"fade_out"
 
-[node name="Label" type="Label" parent="." unique_id=1493317325]
+[node name="PersistentHUD" type="CanvasLayer" parent="." unique_id=428492696]
+layer = 10
+
+[node name="ChangeLocation" type="Button" parent="PersistentHUD" unique_id=244457812]
+offset_left = 15.0
+offset_top = 654.0
+offset_right = 219.0
+offset_bottom = 712.0
+text = "смена локации"
+script = SubResource("GDScript_nngtn")
+
+[node name="HandPanel" type="VBoxContainer" parent="PersistentHUD" unique_id=1147569659]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("21_h6wmr")
+metadata/_custom_type_script = "uid://cfw3y81s6i8rw"
+
+[node name="TimeLabel" type="Label" parent="PersistentHUD" unique_id=1493317325]
 visible = false
 offset_left = 624.0
 offset_top = 8.0
@@ -386,37 +437,3 @@ text = "12:00 AM"
 label_settings = SubResource("LabelSettings_nngtn")
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="ChangeLocation" type="Button" parent="." unique_id=244457812]
-offset_left = 15.0
-offset_top = 654.0
-offset_right = 219.0
-offset_bottom = 712.0
-text = "смена локации"
-script = SubResource("GDScript_nngtn")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=476514368]
-
-[node name="GridContainer" type="GridContainer" parent="CanvasLayer" unique_id=1787843094]
-offset_left = 645.0
-offset_right = 1280.0
-offset_bottom = 720.0
-script = ExtResource("18_vofx3")
-
-[node name="CuttingBoard" type="Panel" parent="CanvasLayer" unique_id=2009806068]
-offset_left = 277.0
-offset_top = 256.0
-offset_right = 477.0
-offset_bottom = 535.0
-script = SubResource("GDScript_61ot5")
-slot_count = null
-
-[node name="InventoryBar" type="GridContainer" parent="CanvasLayer/CuttingBoard" unique_id=366712841]
-layout_mode = 0
-offset_left = 13.0
-offset_top = 9.0
-offset_right = 185.0
-offset_bottom = 182.0
-script = ExtResource("18_vofx3")
-slot_count = 1
-single_unit_on_receive = true

@@ -8,7 +8,8 @@ signal crafted(recipe: RecipeDef, result: ItemDef)
 
 var inputs: SlotContainer
 var output: SlotContainer
-var _crafting: bool = false
+var pending_recipe: RecipeDef
+var _processing: bool = false
 
 func _ready() -> void:
 	inputs = SlotContainer.new()
@@ -21,28 +22,39 @@ func _ready() -> void:
 	output.name = "Output"
 	add_child(output)
 	output.setup(1, 1)
+	output.changed.connect(_on_output_changed)
 
+## Рецепт только резервирует ингредиенты. Они остаются на станции до получения результата.
 func _try_craft() -> void:
-	if _crafting or output.get_item(0) != null:
+	if _processing or pending_recipe != null or output.get_item(0) != null:
 		return
-
 	var ingredients := inputs.get_items_as_array()
 	if ingredients.is_empty():
 		return
-
 	var recipe := CraftingSystem.find_recipe(recipes, ingredients)
 	if recipe == null:
 		return
 
-	_crafting = true
-	for i in range(inputs.slot_count):
-		if inputs.get_item(i) != null:
-			inputs.take_item(i, 1)
-	output.add_item(recipe.output, 1, 0)
-	_crafting = false
+	pending_recipe = recipe
+	inputs.locked = true
+	var remaining := output.add_item(recipe.output, 1, 0)
+	if remaining > 0:
+		pending_recipe = null
+		inputs.locked = false
+		return
 	crafted.emit(recipe, recipe.output)
 
-func clear_inputs() -> void:
+## Как только выходной предмет действительно забрали, расходуем зарезервированные ингредиенты.
+func _on_output_changed() -> void:
+	if pending_recipe == null or output.get_item(0) != null or _processing:
+		return
+	_processing = true
+	inputs.locked = false
 	for i in range(inputs.slot_count):
 		if inputs.get_item(i) != null:
-			inputs.take_item(i, 1)
+			inputs.take_item(i, inputs.get_amount(i))
+	pending_recipe = null
+	_processing = false
+
+func has_ready_output() -> bool:
+	return output != null and output.get_item(0) != null

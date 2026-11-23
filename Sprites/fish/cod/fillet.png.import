@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cuappd2alejlx"
-path="res://.godot/imported/fillet.png-f565500c90b96e2cc0d22a98aae5d5ff.ctex"
+path="res://.godot/imported/fillet.png-36bd0e89482e2b8b71fc21bef0b8ea45.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/fish/cod/fillet.png"
-dest_files=["res://.godot/imported/fillet.png-f565500c90b96e2cc0d22a98aae5d5ff.ctex"]
+source_file="res://sprites/fish/cod/fillet.png"
+dest_files=["res://.godot/imported/fillet.png-36bd0e89482e2b8b71fc21bef0b8ea45.ctex"]
 
 [params]
 

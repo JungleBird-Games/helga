@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cp21vqkfthf20"
-path="res://.godot/imported/filleted_cod.png-1a00093ee5225d8b7df95871b293ddf8.ctex"
+path="res://.godot/imported/filleted_cod.png-bd55a3ccf4fa779abccd9df201f87f3b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/dishes/filleted_cod.png"
-dest_files=["res://.godot/imported/filleted_cod.png-1a00093ee5225d8b7df95871b293ddf8.ctex"]
+source_file="res://sprites/dishes/filleted_cod.png"
+dest_files=["res://.godot/imported/filleted_cod.png-bd55a3ccf4fa779abccd9df201f87f3b.ctex"]
 
 [params]
 

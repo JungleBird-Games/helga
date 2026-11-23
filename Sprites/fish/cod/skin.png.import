@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qvoswe7hchsd"
-path="res://.godot/imported/skin.png-23d1eff9311f863bf0d7abd7ee088e76.ctex"
+path="res://.godot/imported/skin.png-c4d1994c3faad8bd875fad107aeb63d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/fish/cod/skin.png"
-dest_files=["res://.godot/imported/skin.png-23d1eff9311f863bf0d7abd7ee088e76.ctex"]
+source_file="res://sprites/fish/cod/skin.png"
+dest_files=["res://.godot/imported/skin.png-c4d1994c3faad8bd875fad107aeb63d0.ctex"]
 
 [params]
 

@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cp0sbg38c50r1"]
-
-[ext_resource type="Script" uid="uid://b4tyqwgvrtmte" path="res://Scripts/Data/item_def.gd" id="1_6tu51"]
-
-[resource]
-script = ExtResource("1_6tu51")
-id = &"cod"
-valid_states = Array[StringName]([&"raw", &"cleaned"])
-metadata/_custom_type_script = "uid://b4tyqwgvrtmte"

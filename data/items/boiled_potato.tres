@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bkgoafcll3qrh"]
+
+[ext_resource type="Texture2D" uid="uid://vljgn00xfh8v" path="res://Sprites/cod_cooked.png" id="1_8neoo"]
+[ext_resource type="Script" uid="uid://cqjm84pf7n14" path="res://scripts/items/item_def.gd" id="1_ko7hf"]
+
+[resource]
+script = ExtResource("1_ko7hf")
+id = &"boiled_potato"
+display_name = "Boiled Potato"
+icon = ExtResource("1_8neoo")
+sell_price = 10
+metadata/_custom_type_script = "uid://cqjm84pf7n14"

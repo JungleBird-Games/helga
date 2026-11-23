@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3 uid="uid://b32l1f0mq8ase"]
+
+[ext_resource type="Script" uid="uid://cqjm84pf7n14" path="res://scripts/items/item_def.gd" id="1_j5m1y"]
+[ext_resource type="Resource" uid="uid://c7xtxb0al3o7b" path="res://data/items/raw_potato.tres" id="2_7b2ii"]
+[ext_resource type="Script" uid="uid://c4abdoep6fajj" path="res://scripts/crafting/recipe_def.gd" id="2_qucjr"]
+[ext_resource type="Resource" uid="uid://v31gjvhivvcw" path="res://data/items/water.tres" id="3_4ha27"]
+[ext_resource type="Resource" uid="uid://bkgoafcll3qrh" path="res://data/items/boiled_potato.tres" id="4_dw8hh"]
+
+[resource]
+script = ExtResource("2_qucjr")
+id = &"boil_potato"
+inputs = Array[ExtResource("1_j5m1y")]([ExtResource("2_7b2ii"), ExtResource("3_4ha27")])
+output = ExtResource("4_dw8hh")
+metadata/_custom_type_script = "uid://c4abdoep6fajj"

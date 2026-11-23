@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="OrderData" format=3 uid="uid://6ntyteisc6e2"]
 
-[ext_resource type="Script" uid="uid://of14pmvi7qic" path="res://Data/Dishes/dish_data.gd" id="1_eh484"]
-[ext_resource type="Resource" uid="uid://bfxkfu252l4pg" path="res://Data/Dishes/filleted_cod.tres" id="2_jghgy"]
-[ext_resource type="Script" uid="uid://lg72n78qoxjt" path="res://Data/Orders/order_data.gd" id="3_ek7ld"]
+[ext_resource type="Script" uid="uid://of14pmvi7qic" path="res://data/Dishes/dish_data.gd" id="1_eh484"]
+[ext_resource type="Resource" uid="uid://bfxkfu252l4pg" path="res://data/Dishes/filleted_cod.tres" id="2_jghgy"]
+[ext_resource type="Script" uid="uid://lg72n78qoxjt" path="res://data/Orders/order_data.gd" id="3_ek7ld"]
 
 [resource]
 script = ExtResource("3_ek7ld")

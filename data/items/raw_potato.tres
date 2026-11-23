@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c7xtxb0al3o7b"]
+
+[ext_resource type="Texture2D" uid="uid://dmabsk5mbd24s" path="res://Sprites/fish/cod/full.png" id="1_fukds"]
+[ext_resource type="Script" uid="uid://cqjm84pf7n14" path="res://scripts/items/item_def.gd" id="1_whyw1"]
+
+[resource]
+script = ExtResource("1_whyw1")
+id = &"raw_potato"
+display_name = "Raw Potato"
+icon = ExtResource("1_fukds")
+sell_price = 2
+metadata/_custom_type_script = "uid://cqjm84pf7n14"

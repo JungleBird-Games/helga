@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="DishData" format=3 uid="uid://rabrbcroc2tl"]
 
-[ext_resource type="Script" uid="uid://of14pmvi7qic" path="res://Data/Dishes/dish_data.gd" id="1_euu2a"]
+[ext_resource type="Script" uid="uid://of14pmvi7qic" path="res://data/Dishes/dish_data.gd" id="1_euu2a"]
 [ext_resource type="Texture2D" uid="uid://d2kabtnfin6aa" path="res://Sprites/dishes/filleted_herring.png" id="2_2osfr"]
 
 [resource]

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dkdk0wr76xed2"]
+
+[ext_resource type="Script" uid="uid://dlsvjjhg7fhd7" path="res://scripts/ui/kitchen_demo.gd" id="1_demo"]
+[ext_resource type="Script" uid="uid://c4abdoep6fajj" path="res://scripts/crafting/recipe_def.gd" id="2_2wbes"]
+[ext_resource type="Resource" uid="uid://b32l1f0mq8ase" path="res://data/recipes/boil_potato.tres" id="3_lw15c"]
+[ext_resource type="Script" uid="uid://cqjm84pf7n14" path="res://scripts/items/item_def.gd" id="4_7e5l3"]
+[ext_resource type="Resource" uid="uid://c7xtxb0al3o7b" path="res://data/items/raw_potato.tres" id="5_6qmac"]
+[ext_resource type="Resource" uid="uid://v31gjvhivvcw" path="res://data/items/water.tres" id="6_5htkr"]
+[ext_resource type="Resource" uid="uid://bkgoafcll3qrh" path="res://data/items/boiled_potato.tres" id="7_tbdn2"]
+
+[node name="KitchenDemo" type="Control" unique_id=1232310112]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_demo")
+station_recipes = Array[ExtResource("2_2wbes")]([ExtResource("3_lw15c")])
+starting_items = Array[ExtResource("4_7e5l3")]([ExtResource("5_6qmac"), ExtResource("6_5htkr")])
+customer_order = ExtResource("7_tbdn2")

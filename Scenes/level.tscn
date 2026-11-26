@@ -1,25 +1,28 @@
 [gd_scene format=3 uid="uid://bscfm032n010h"]
 
 [ext_resource type="Script" uid="uid://q0fq81b56vb6" path="res://scripts/cooking.gd" id="1_nngtn"]
-[ext_resource type="Script" uid="uid://bml2xgpbh251c" path="res://scripts/items/item_def.gd" id="2_cmcjb"]
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="2_cmcjb"]
 [ext_resource type="Resource" uid="uid://v31gjvhivvcw" path="res://data/items/water.tres" id="3_556r4"]
 [ext_resource type="Resource" uid="uid://c7xtxb0al3o7b" path="res://data/items/raw_potato.tres" id="4_7agi7"]
 [ext_resource type="Resource" uid="uid://bkgoafcll3qrh" path="res://data/items/boiled_potato.tres" id="5_kih21"]
 [ext_resource type="Texture2D" uid="uid://cg4uwi88lphr4" path="res://sprites/kitchen_board.png" id="6_pnhnk"]
-[ext_resource type="Script" uid="uid://cfkwo7ollujh3" path="res://data/customers/customer_data.gd" id="11_53r2q"]
-[ext_resource type="Script" uid="uid://2x0qewwtn4aw" path="res://scripts/crafting/crafting_station.gd" id="11_82cfe"]
-[ext_resource type="Script" uid="uid://lc4d277ubnq6" path="res://scripts/ui/crafting_station_panel.gd" id="12_8gofh"]
+[ext_resource type="Script" uid="uid://c6bhfde80t5it" path="res://scripts/crafting/recipe_def.gd" id="8_3ies3"]
+[ext_resource type="Resource" uid="uid://b32l1f0mq8ase" path="res://data/recipes/boil_potato.tres" id="9_xy2fk"]
+[ext_resource type="Script" uid="uid://dxvb8gwmkb7ic" path="res://scripts/crafting/crafting_station.gd" id="11_82cfe"]
+[ext_resource type="Script" uid="uid://codl4lm34vc0l" path="res://scripts/ui/crafting_station_panel.gd" id="12_8gofh"]
 [ext_resource type="Texture2D" uid="uid://dfbmeapnpw0tr" path="res://sprites/crafting_stations/cutting_board.jpg" id="12_gunhw"]
-[ext_resource type="Resource" uid="uid://x6d20yad7m3r" path="res://data/customers/customer_petra.tres" id="12_luodc"]
-[ext_resource type="Resource" uid="uid://bxdrcvgbq0vk0" path="res://data/customers/customer_teimo.tres" id="13_1cgv8"]
 [ext_resource type="Texture2D" uid="uid://puc2e0ehytm1" path="res://sprites/crafting_stations/kitchen.jpg" id="13_8gofh"]
 [ext_resource type="Texture2D" uid="uid://dpf4qprhypvtg" path="res://sprites/crafting_stations/fridge.jpg" id="14_5k0ak"]
-[ext_resource type="Resource" uid="uid://dpl7qe8uv6be" path="res://data/customers/customer_johannes.tres" id="14_hcs0j"]
 [ext_resource type="Texture2D" uid="uid://bbqwdogxhlmhs" path="res://sprites/fridge.png" id="14_pqd0y"]
-[ext_resource type="PackedScene" uid="uid://cfp1eab06vojy" path="res://scenes/customer.tscn" id="15_t205d"]
+[ext_resource type="Texture2D" uid="uid://b5gwbit3frbuy" path="res://sprites/customers/teimo.png" id="16_5k0ak"]
 [ext_resource type="Texture2D" uid="uid://dv17ky5wwgivm" path="res://sprites/bg.png" id="16_idpk0"]
 [ext_resource type="Texture2D" uid="uid://pfogw8v8wb3i" path="res://sprites/bg_table.png" id="17_dw52x"]
-[ext_resource type="Script" uid="uid://cfw3y81s6i8rw" path="res://scripts/ui/slot_container_panel.gd" id="21_h6wmr"]
+[ext_resource type="Script" uid="uid://bian2r2gc4dfi" path="res://scripts/customers/customer_queue.gd" id="21_5k0ak"]
+[ext_resource type="Script" uid="uid://bq1dhdemo82qh" path="res://scripts/ui/slot_container_panel.gd" id="21_h6wmr"]
+[ext_resource type="Script" uid="uid://dpb4ex1ttm0ug" path="res://scripts/ui/customer_drop_target.gd" id="21_pqd0y"]
+[ext_resource type="Resource" uid="uid://17pja7f5dklt" path="res://data/day_schedules/day_02.tres" id="21_wu01b"]
+[ext_resource type="Script" uid="uid://cpee02nwglyn1" path="res://scripts/customers/day_schedule_def.gd" id="22_wu01b"]
+[ext_resource type="Resource" uid="uid://2et86byp8qan" path="res://data/day_schedules/day_01.tres" id="23_3ies3"]
 
 [sub_resource type="GDScript" id="GDScript_12j5o"]
 resource_name = "level"
@@ -71,58 +74,78 @@ resource_name = "shop_level_manager"
 script/source = "extends Node2D
 
 
-@export var allowed_customers: Array[CustomerData] = []
-@export var customer_prefab: PackedScene
-var current_customer: Customer
-@onready var global = $\"/root/Global\"
+@onready var game = $\"/root/Game\"								# Глобальный менеджер игры
+@onready var customer_queue: CustomerQueue = $\"CustomerQueue\"	# Очередь клиентов
+@onready var customer_target: CustomerDropTarget = $CustomerDropTarget
+@onready var customer_status_label: Label = $OrderPanel/CustomerStatusLabel
+@onready var money_label: Label = $OrderPanel/MoneyLabel
+@onready var queue_status_label: Label = $OrderPanel/QueueStatusLabel
+@onready var customer_sprite: Sprite2D = $CustomerSprite
+
+var test_day_number = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	spawn_customer()
+	customer_target.configure(null)
+	
+	_create_customer_queue()
+	customer_queue.start_day(0)
+	
+	if not Game.money_changed.is_connected(_update_money):
+		Game.money_changed.connect(_update_money)
+	_update_money(Game.money)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	$Label2.text = \"Посетителей обслужено: %d/%d\" % [global.served_customers, global.target]
 
-func spawn_customer() -> void:
-	pass
-	#if allowed_customers.is_empty(): return
-	#
-	#var random_customer = allowed_customers.pick_random()
-	#
-	#var new_customer = customer_prefab.instantiate() as Customer
-	#current_customer = new_customer
-	#add_child(new_customer)
-	#
-	#new_customer.position = Vector2(612.0, 384.0)
-	#new_customer.z_index = -5
-	#new_customer.initialize(random_customer)
-	#new_customer.make_order()
+func _create_customer_queue() -> void:
+	#customer_queue = CustomerQueue.new()
+	#customer_queue.name = \"DemoCustomerQueue\"
+	#customer_queue.save_id = &\"demo_customer_queue\"
+	#customer_queue.daily_schedules = daily_schedules
+	customer_queue.customer_arrived.connect(_on_customer_arrived)
+	customer_queue.customer_finished.connect(_on_customer_finished)
+	customer_queue.day_finished.connect(_on_day_finished)
+	#add_child(customer_queue)
 
-func despawn_customer():
-	current_customer.queue_free()
-	global.served_customers += 1
-	if global.served_customers < global.target:
-		spawn_customer()
-	else:
-		_finish_day()
 
-func propose_dish(dish_name: String) -> void:
-	if current_customer.give_dish(dish_name):
-		despawn_customer()
+# Событие при появлении клиента
+func _on_customer_arrived(customer: Customer) -> void:
+	customer_target.configure(customer)
+	var customer_name := customer.customer_def.display_name if customer.customer_def != null else \"Клиент\"
+	var customer_portrait: Texture2D = customer.customer_def.portrait if customer.customer_def != null else preload(\"res://sprites/customers/johannes.png\")
+	var order_name := customer.requested_item.display_name if customer.requested_item != null else \"не задан\"
+	
+	customer_status_label.text = \"Сейчас обслуживается: %s — заказ: %s — отношение: %d/100\" % [customer_name, order_name, customer.attitude]
+	customer_sprite.texture = customer_portrait
+	_update_queue_status(\"День %d · следующий клиент №%d\" % [test_day_number, customer_queue.next_customer_index])
+
+
+# Событие при уходе клиента
+func _on_customer_finished(customer: Customer, correct: bool) -> void:
+	var customer_name := customer.customer_def.display_name if customer.customer_def != null else \"Клиент\"
+	var result := \"заказ выполнен верно\" if correct else \"выдано неправильное блюдо\"
+	customer_status_label.text = \"%s: %s. Итоговое отношение: %d/100\" % [customer_name, result, customer.attitude]
+	customer_sprite.texture = null
+	customer_target.configure(null)
+
+
+func _on_day_finished(day_number: int) -> void:
+	_update_queue_status(\"День %d завершён — все клиенты обслужены\" % day_number)
+	customer_target.configure(null)
+
+
+func _update_queue_status(value: String) -> void:
+	if queue_status_label != null:
+		queue_status_label.text = value
+
+
+func _update_money(value: int) -> void:
+	if money_label != null:
+		money_label.text = \"Деньги: %d\" % value
 
 
 func _finish_day():
 	var path = \"res://Scenes/day_stats.tscn\"
 	get_tree().change_scene_to_file(path)
-"
-
-[sub_resource type="GDScript" id="GDScript_ahihw"]
-resource_name = "day_label"
-script/source = "extends Label
-
-func _ready() -> void:
-	text = \"День %d\" % $\"/root/Global\".current_day
 "
 
 [sub_resource type="GDScript" id="GDScript_fdj0q"]
@@ -147,7 +170,15 @@ func set_order(dish_name: String) -> void:
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_12j5o"]
-font_size = 33
+font_size = 22
+
+[sub_resource type="GDScript" id="GDScript_ahihw"]
+resource_name = "day_label"
+script/source = "extends Label
+
+#func _ready() -> void:
+	#text = \"День %d\" % $\"/root/Global\".current_day
+"
 
 [sub_resource type="LabelSettings" id="LabelSettings_61ot5"]
 font_size = 39
@@ -157,9 +188,9 @@ resource_name = "intro_day_label"
 script/source = "extends Label
 
 
-func _ready() -> void:
-	var global = $\"/root/Global\"
-	text = \"День %d\" % global.current_day
+#func _ready() -> void:
+	#var global = $\"/root/Global\"
+	#text = \"День %d\" % global.current_day
 "
 
 [sub_resource type="Animation" id="Animation_ow1eo"]
@@ -232,7 +263,7 @@ script = SubResource("GDScript_12j5o")
 [node name="Cooking" type="Node2D" parent="." unique_id=1921250406]
 visible = false
 script = ExtResource("1_nngtn")
-starting_items = Array[ExtResource("2_cmcjb")]([ExtResource("3_556r4"), ExtResource("4_7agi7"), ExtResource("5_kih21"), ExtResource("3_556r4")])
+starting_items = Array[ExtResource("2_cmcjb")]([ExtResource("3_556r4"), ExtResource("3_556r4"), ExtResource("3_556r4"), ExtResource("4_7agi7"), ExtResource("4_7agi7"), ExtResource("4_7agi7"), ExtResource("5_kih21"), ExtResource("5_kih21"), ExtResource("5_kih21")])
 
 [node name="TextureRect" type="TextureRect" parent="Cooking" unique_id=327495453]
 self_modulate = Color(1, 1, 1, 0.5137255)
@@ -244,7 +275,7 @@ texture = ExtResource("13_8gofh")
 
 [node name="CuttingBoard" type="Node" parent="Cooking/Stations" unique_id=2101592655]
 script = ExtResource("11_82cfe")
-metadata/_custom_type_script = "uid://2x0qewwtn4aw"
+recipes = Array[ExtResource("8_3ies3")]([ExtResource("9_xy2fk")])
 
 [node name="StationScreens" type="Node" parent="Cooking" unique_id=38715876]
 
@@ -269,7 +300,6 @@ offset_top = 192.0
 offset_right = 978.0
 offset_bottom = 550.0
 script = ExtResource("12_8gofh")
-metadata/_custom_type_script = "uid://lc4d277ubnq6"
 
 [node name="InventoryScreen" type="CanvasLayer" parent="Cooking/StationScreens" unique_id=1390272703]
 visible = false
@@ -292,7 +322,6 @@ offset_top = 164.0
 offset_right = 1201.0
 offset_bottom = 666.0
 script = ExtResource("21_h6wmr")
-metadata/_custom_type_script = "uid://cfw3y81s6i8rw"
 
 [node name="Label" type="Label" parent="Cooking" unique_id=1451190]
 offset_left = 223.00002
@@ -330,8 +359,11 @@ stretch_mode = 0
 
 [node name="Shop" type="Node2D" parent="." unique_id=1380277365]
 script = SubResource("GDScript_r8ta2")
-allowed_customers = Array[ExtResource("11_53r2q")]([ExtResource("12_luodc"), ExtResource("13_1cgv8"), ExtResource("14_hcs0j")])
-customer_prefab = ExtResource("15_t205d")
+
+[node name="CustomerSprite" type="Sprite2D" parent="Shop" unique_id=1500810103]
+z_index = -2
+position = Vector2(646, 410)
+texture = ExtResource("16_5k0ak")
 
 [node name="MarketBg" type="Sprite2D" parent="Shop" unique_id=230878569]
 z_index = -10
@@ -343,22 +375,6 @@ z_index = -1
 texture = ExtResource("17_dw52x")
 centered = false
 
-[node name="Label" type="Label" parent="Shop" unique_id=804918089]
-offset_left = 550.0
-offset_top = 20.0
-offset_right = 620.0
-offset_bottom = 45.0
-text = "День 1"
-script = SubResource("GDScript_ahihw")
-
-[node name="Label2" type="Label" parent="Shop" unique_id=366247987]
-offset_left = 549.0
-offset_top = 47.0
-offset_right = 780.0
-offset_bottom = 72.0
-text = "Посетителей обслужено: 1/9"
-script = SubResource("GDScript_ahihw")
-
 [node name="OrderPanel" type="ColorRect" parent="Shop" unique_id=408499295]
 offset_left = 824.0
 offset_top = 14.0
@@ -367,22 +383,42 @@ offset_bottom = 212.0
 color = Color(0, 0, 0, 0.5176471)
 script = SubResource("GDScript_fdj0q")
 
-[node name="Label" type="Label" parent="Shop/OrderPanel" unique_id=1722593432]
+[node name="PanelTitleLabel" type="Label" parent="Shop/OrderPanel" unique_id=1722593432]
 layout_mode = 0
 offset_left = 19.0
 offset_top = 12.0
-offset_right = 113.0
-offset_bottom = 58.0
-text = "Заказ"
+offset_right = 167.0
+offset_bottom = 43.0
+text = "Информация"
 label_settings = SubResource("LabelSettings_12j5o")
 
-[node name="Label2" type="Label" parent="Shop/OrderPanel" unique_id=84002286]
+[node name="CustomerStatusLabel" type="Label" parent="Shop/OrderPanel" unique_id=84002286]
 layout_mode = 0
 offset_left = 23.0
-offset_top = 69.0
-offset_right = 171.0
-offset_bottom = 145.0
+offset_top = 51.0
+offset_right = 415.0
+offset_bottom = 107.0
 text = "dgssdfgsfg"
+autowrap_mode = 2
+
+[node name="MoneyLabel" type="Label" parent="Shop/OrderPanel" unique_id=442202333]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 13.0
+offset_right = 420.0
+offset_bottom = 38.0
+text = "Деньги: 200"
+script = SubResource("GDScript_ahihw")
+
+[node name="QueueStatusLabel" type="Label" parent="Shop/OrderPanel" unique_id=366247987]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 120.0
+offset_right = 423.0
+offset_bottom = 187.0
+text = "Посетителей обслужено: 1/9"
+autowrap_mode = 2
+script = SubResource("GDScript_ahihw")
 
 [node name="ColorRect" type="ColorRect" parent="Shop" unique_id=993824497]
 visible = false
@@ -410,6 +446,20 @@ script = SubResource("GDScript_pohj0")
 libraries/ = SubResource("AnimationLibrary_1sjcd")
 autoplay = &"fade_out"
 
+[node name="CustomerQueue" type="Node" parent="Shop" unique_id=2094625513]
+script = ExtResource("21_5k0ak")
+daily_schedules = Array[ExtResource("22_wu01b")]([ExtResource("23_3ies3"), ExtResource("21_wu01b")])
+metadata/_custom_type_script = "uid://bian2r2gc4dfi"
+
+[node name="CustomerDropTarget" type="PanelContainer" parent="Shop" unique_id=316395480]
+self_modulate = Color(1, 1, 1, 0.3254902)
+offset_left = 452.0
+offset_top = 226.0
+offset_right = 818.0
+offset_bottom = 492.0
+script = ExtResource("21_pqd0y")
+metadata/_custom_type_script = "uid://dpb4ex1ttm0ug"
+
 [node name="PersistentHUD" type="CanvasLayer" parent="." unique_id=428492696]
 layer = 10
 
@@ -425,7 +475,6 @@ script = SubResource("GDScript_nngtn")
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("21_h6wmr")
-metadata/_custom_type_script = "uid://cfw3y81s6i8rw"
 
 [node name="TimeLabel" type="Label" parent="PersistentHUD" unique_id=1493317325]
 visible = false

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DayScheduleDef" format=3 uid="uid://17pja7f5dklt"]
+
+[ext_resource type="Script" uid="uid://cyttvk143e316" path="res://scripts/customers/customer_def.gd" id="1_y6ggn"]
+[ext_resource type="Script" uid="uid://cpee02nwglyn1" path="res://scripts/customers/day_schedule_def.gd" id="2_jy1c1"]
+[ext_resource type="Resource" uid="uid://o6brrcrxs5hi" path="res://data/customers/johannes.tres" id="2_rq4o3"]
+[ext_resource type="Resource" uid="uid://c7yl7gjfue32u" path="res://data/customers/petra.tres" id="3_tqilq"]
+[ext_resource type="Resource" uid="uid://bhp4lwxfextwm" path="res://data/customers/teimo.tres" id="4_xp8sx"]
+
+[resource]
+script = ExtResource("2_jy1c1")
+day_number = 2
+customers = Array[ExtResource("1_y6ggn")]([ExtResource("2_rq4o3"), ExtResource("3_tqilq"), ExtResource("4_xp8sx")])
+metadata/_custom_type_script = "uid://cpee02nwglyn1"

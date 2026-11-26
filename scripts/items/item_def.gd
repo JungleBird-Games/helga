@@ -1,7 +1,7 @@
 class_name ItemDef
 extends Resource
 
-## Описание предмета. Каждый вид предмета — отдельный .tres ресурс.
+## Описание одного вида предмета. Сами экземпляры хранятся в ItemStack.
 @export var id: StringName
 @export var display_name: String = "New item"
 @export var icon: Texture2D

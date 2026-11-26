@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3 uid="uid://no0wcnvbht3r"]
+
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_r51ni"]
+[ext_resource type="Script" uid="uid://c17lggycioqw2" path="res://scripts/customers/order_def.gd" id="2_51cpa"]
+[ext_resource type="Resource" uid="uid://bkgoafcll3qrh" path="res://data/items/boiled_potato.tres" id="2_oqqig"]
+[ext_resource type="Resource" uid="uid://c7xtxb0al3o7b" path="res://data/items/raw_potato.tres" id="3_n2183"]
+[ext_resource type="Resource" uid="uid://v31gjvhivvcw" path="res://data/items/water.tres" id="4_y6hnk"]
+
+[resource]
+script = ExtResource("2_51cpa")
+possible_items = Array[ExtResource("1_r51ni")]([ExtResource("2_oqqig"), ExtResource("3_n2183"), ExtResource("4_y6hnk")])
+metadata/_custom_type_script = "uid://c17lggycioqw2"

@@ -19,11 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Game="*uid://6sbqgyv7j5ld"
-ItemDB="uid://c36yg37tr53r7"
-TestItems="uid://dx3iquiievs6g"
-PlayerInventory="uid://ngslh3giortd"
-Global="uid://dprj1qjyngjh8"
-CraftingSystem="uid://bfa6ysd75x4fs"
+SaveManager="*uid://dq4uv3kxjjelg"
 
 [display]
 

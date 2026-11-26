@@ -1,7 +1,7 @@
 class_name RecipeDef
 extends Resource
 
-## Точный набор ингредиентов -> один результат. Порядок ингредиентов не важен.
+## Точное совпадение набора предметов. Порядок входных слотов не важен.
 @export var id: StringName
 @export var inputs: Array[ItemDef] = []
 @export var output: ItemDef

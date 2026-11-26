@@ -1,7 +1,7 @@
 class_name CraftingStationPanel
 extends PanelContainer
 
-## Оконный UI станции. Сам объект CraftingStation живёт отдельно и сохраняет содержимое при закрытии окна.
+## Это только окно. Сам объект CraftingStation существует независимо от UI.
 var station: CraftingStation
 
 func configure(value: CraftingStation) -> void:
@@ -21,13 +21,11 @@ func _rebuild() -> void:
 	var title := Label.new()
 	title.text = "Станция приготовления"
 	root.add_child(title)
-
 	if station == null or station.inputs == null or station.output == null:
 		var warning := Label.new()
-		warning.text = "Сначала назначь существующий объект CraftingStation через configure()."
+		warning.text = "Не назначена станция через configure()."
 		root.add_child(warning)
 		return
-
 	var inputs_title := Label.new()
 	inputs_title.text = "Ингредиенты"
 	root.add_child(inputs_title)
@@ -35,11 +33,10 @@ func _rebuild() -> void:
 	root.add_child(inputs_row)
 	for i in range(station.inputs.slot_count):
 		var slot := ItemSlotView.new()
-		slot.configure(station.inputs, i)
+		slot.configure(station.inputs, i, true)
 		inputs_row.add_child(slot)
-
 	var output_title := Label.new()
-	output_title.text = "Готовый предмет (забери, чтобы завершить крафт)"
+	output_title.text = "Результат (забери, чтобы списать ингредиенты)"
 	root.add_child(output_title)
 	var output_slot := ItemSlotView.new()
 	output_slot.configure(station.output, 0, false)

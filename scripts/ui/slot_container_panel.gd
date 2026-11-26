@@ -1,7 +1,6 @@
 class_name SlotContainerPanel
 extends VBoxContainer
 
-## Универсальное отображение любого SlotContainer: инвентаря, руки или другого контейнера.
 var container: SlotContainer
 var title_text: String = "Предметы"
 var columns: int = 4

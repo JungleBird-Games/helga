@@ -1,12 +1,11 @@
 [gd_resource type="Resource" script_class="CustomerDef" format=3 uid="uid://c7yl7gjfue32u"]
 
+[ext_resource type="Resource" uid="uid://no0wcnvbht3r" path="res://data/orders/any_cod.tres" id="1_sk6e1"]
 [ext_resource type="Texture2D" uid="uid://csuqw5cgmrd6u" path="res://sprites/customers/petra.png" id="1_tpsti"]
-[ext_resource type="Script" uid="uid://b1mvxnm7j5neu" path="res://scripts/customers/customer_def.gd" id="1_wy52l"]
-[ext_resource type="Resource" uid="uid://bkgoafcll3qrh" path="res://data/items/boiled_potato.tres" id="2_sk6e1"]
+[ext_resource type="Script" uid="uid://cyttvk143e316" path="res://scripts/customers/customer_def.gd" id="1_wy52l"]
 
 [resource]
 script = ExtResource("1_wy52l")
 id = &"petra"
 portrait = ExtResource("1_tpsti")
-requested_item = ExtResource("2_sk6e1")
-metadata/_custom_type_script = "uid://b1mvxnm7j5neu"
+order_pool = ExtResource("1_sk6e1")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3 uid="uid://c5bwvfoej34n5"]
+
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_cm43d"]
+[ext_resource type="Resource" uid="uid://cp0sbg38c50r1" path="res://data/items/raw_cod.tres" id="2_00gsu"]
+[ext_resource type="Script" uid="uid://c6bhfde80t5it" path="res://scripts/crafting/recipe_def.gd" id="2_vgsps"]
+[ext_resource type="Resource" uid="uid://dms1ux6ufjno4" path="res://data/items/filleted_cod.tres" id="3_00gsu"]
+
+[resource]
+script = ExtResource("2_vgsps")
+id = &"fillet_cod"
+inputs = Array[ExtResource("1_cm43d")]([ExtResource("2_00gsu")])
+output = ExtResource("3_00gsu")
+metadata/_custom_type_script = "uid://c6bhfde80t5it"

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://4it35fuxdrsx"]
+
+[ext_resource type="Script" uid="uid://dwrpfw5rpytk1" path="res://scripts/ui/kitchen_demo.gd" id="1"]
+[ext_resource type="Script" uid="uid://c6bhfde80t5it" path="res://scripts/crafting/recipe_def.gd" id="2_g3pmj"]
+[ext_resource type="Script" uid="uid://cpee02nwglyn1" path="res://scripts/customers/day_schedule_def.gd" id="2_pw16u"]
+[ext_resource type="Resource" uid="uid://b32l1f0mq8ase" path="res://data/recipes/boil_potato.tres" id="3_ogssh"]
+[ext_resource type="Script" uid="uid://dsbvh87t0v2j5" path="res://scripts/items/starting_item_def.gd" id="4_ogssh"]
+[ext_resource type="Resource" uid="uid://v31gjvhivvcw" path="res://data/items/water.tres" id="5_lw15c"]
+[ext_resource type="Resource" uid="uid://c7xtxb0al3o7b" path="res://data/items/raw_potato.tres" id="6_7e5l3"]
+[ext_resource type="Resource" uid="uid://bkgoafcll3qrh" path="res://data/items/boiled_potato.tres" id="7_6qmac"]
+[ext_resource type="Resource" uid="uid://2et86byp8qan" path="res://data/day_schedules/day_01.tres" id="9_7e5l3"]
+[ext_resource type="Resource" uid="uid://17pja7f5dklt" path="res://data/day_schedules/day_02.tres" id="10_6qmac"]
+
+[sub_resource type="Resource" id="Resource_nlnh8"]
+script = ExtResource("4_ogssh")
+item = ExtResource("5_lw15c")
+amount = 3
+metadata/_custom_type_script = "uid://dsbvh87t0v2j5"
+
+[sub_resource type="Resource" id="Resource_2wbes"]
+script = ExtResource("4_ogssh")
+item = ExtResource("6_7e5l3")
+amount = 3
+metadata/_custom_type_script = "uid://dsbvh87t0v2j5"
+
+[sub_resource type="Resource" id="Resource_lw15c"]
+script = ExtResource("4_ogssh")
+item = ExtResource("7_6qmac")
+amount = 3
+metadata/_custom_type_script = "uid://dsbvh87t0v2j5"
+
+[node name="KitchenDemo" type="Control" unique_id=262796847]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+station_recipes = Array[ExtResource("2_g3pmj")]([ExtResource("3_ogssh")])
+starting_items = Array[ExtResource("4_ogssh")]([SubResource("Resource_nlnh8"), SubResource("Resource_2wbes"), SubResource("Resource_lw15c")])
+daily_schedules = Array[ExtResource("2_pw16u")]([ExtResource("9_7e5l3"), ExtResource("10_6qmac")])
+test_day_number = null
+station_input_count = null

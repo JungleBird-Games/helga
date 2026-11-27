@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dms1ux6ufjno4"]
+
+[ext_resource type="Texture2D" uid="uid://cp21vqkfthf20" path="res://sprites/dishes/filleted_cod.png" id="1_qr4qf"]
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_rl1cl"]
+
+[resource]
+script = ExtResource("1_rl1cl")
+id = &"filleted_cod"
+display_name = "Филе трески"
+icon = ExtResource("1_qr4qf")
+sell_price = 20
+metadata/_custom_type_script = "uid://chxirodc2rxw1"

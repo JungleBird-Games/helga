@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://dlhopan6ob0kq"]
 
+[ext_resource type="Texture2D" uid="uid://cr5yudi1wwrqv" path="res://sprites/menu concept.png" id="1_fgkus"]
+[ext_resource type="Texture2D" uid="uid://b2rwowikvy70s" path="res://sprites/logo v1 black.png" id="2_sa3yf"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_ahihw"]
 font_size = 118
 
@@ -16,7 +19,14 @@ func _load_scene():
 
 [node name="Node2D" type="Node2D" unique_id=635045655]
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=637819826]
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("1_fgkus")
+expand_mode = 1
+
 [node name="Label" type="Label" parent="." unique_id=1036841525]
+visible = false
 offset_left = 70.0
 offset_top = 105.0
 offset_right = 1222.0
@@ -33,5 +43,10 @@ offset_top = 380.0
 offset_right = 814.0
 offset_bottom = 467.0
 action_mode = 0
-text = "START"
+text = "НАЧАТЬ ИГРУ"
 script = SubResource("GDScript_ahihw")
+
+[node name="LogoV1Black" type="Sprite2D" parent="." unique_id=189527280]
+position = Vector2(640, 180)
+scale = Vector2(0.2915905, 0.29159048)
+texture = ExtResource("2_sa3yf")

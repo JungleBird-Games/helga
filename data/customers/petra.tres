@@ -7,5 +7,6 @@
 [resource]
 script = ExtResource("1_wy52l")
 id = &"petra"
+display_name = "Петра"
 portrait = ExtResource("1_tpsti")
 order_pool = ExtResource("1_sk6e1")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://d1p44xgharj36"]
+
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_mi02y"]
+[ext_resource type="Texture2D" uid="uid://b7aeof1hkv3hj" path="res://sprites/items/fish_stew.png" id="1_y5u70"]
+
+[resource]
+script = ExtResource("1_mi02y")
+id = &"fish_stew"
+display_name = "Рыбное рагу"
+icon = ExtResource("1_y5u70")
+sell_price = 20
+metadata/_custom_type_script = "uid://chxirodc2rxw1"

@@ -1,22 +1,27 @@
 [gd_scene format=3 uid="uid://bscfm032n010h"]
 
 [ext_resource type="Script" uid="uid://q0fq81b56vb6" path="res://scripts/cooking.gd" id="1_nngtn"]
-[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="2_cmcjb"]
-[ext_resource type="Resource" uid="uid://v31gjvhivvcw" path="res://data/items/water.tres" id="3_556r4"]
-[ext_resource type="Resource" uid="uid://c7xtxb0al3o7b" path="res://data/items/raw_potato.tres" id="4_7agi7"]
-[ext_resource type="Resource" uid="uid://bkgoafcll3qrh" path="res://data/items/boiled_potato.tres" id="5_kih21"]
+[ext_resource type="Script" uid="uid://dsbvh87t0v2j5" path="res://scripts/items/starting_item_def.gd" id="2_wu01b"]
+[ext_resource type="Resource" uid="uid://cp0sbg38c50r1" path="res://data/items/raw_cod.tres" id="3_3ies3"]
+[ext_resource type="Resource" uid="uid://bjp7mdhihsek5" path="res://data/items/raw_herring.tres" id="4_xy2fk"]
+[ext_resource type="Resource" uid="uid://ccrgyfif18oxa" path="res://data/items/salt.tres" id="5_3ies3"]
 [ext_resource type="Texture2D" uid="uid://cg4uwi88lphr4" path="res://sprites/kitchen_board.png" id="6_pnhnk"]
 [ext_resource type="Script" uid="uid://c6bhfde80t5it" path="res://scripts/crafting/recipe_def.gd" id="8_3ies3"]
 [ext_resource type="Resource" uid="uid://b32l1f0mq8ase" path="res://data/recipes/boil_potato.tres" id="9_xy2fk"]
+[ext_resource type="Resource" uid="uid://c5bwvfoej34n5" path="res://data/recipes/cutting_board/fillet_cod.tres" id="10_wu01b"]
+[ext_resource type="Resource" uid="uid://cx0fkmpi4s11j" path="res://data/recipes/cutting_board/fillet_herring.tres" id="11_3ies3"]
 [ext_resource type="Script" uid="uid://dxvb8gwmkb7ic" path="res://scripts/crafting/crafting_station.gd" id="11_82cfe"]
 [ext_resource type="Script" uid="uid://codl4lm34vc0l" path="res://scripts/ui/crafting_station_panel.gd" id="12_8gofh"]
 [ext_resource type="Texture2D" uid="uid://dfbmeapnpw0tr" path="res://sprites/crafting_stations/cutting_board.jpg" id="12_gunhw"]
+[ext_resource type="Resource" uid="uid://dusiml1clhmcm" path="res://data/recipes/drying_rack/dry_herring.tres" id="12_xy2fk"]
 [ext_resource type="Texture2D" uid="uid://puc2e0ehytm1" path="res://sprites/crafting_stations/kitchen.jpg" id="13_8gofh"]
 [ext_resource type="Texture2D" uid="uid://dpf4qprhypvtg" path="res://sprites/crafting_stations/fridge.jpg" id="14_5k0ak"]
 [ext_resource type="Texture2D" uid="uid://bbqwdogxhlmhs" path="res://sprites/fridge.png" id="14_pqd0y"]
+[ext_resource type="Texture2D" uid="uid://c0t7vx54ofmns" path="res://sprites/crafting_stations/drying_rack.png" id="15_cmcjb"]
 [ext_resource type="Texture2D" uid="uid://b5gwbit3frbuy" path="res://sprites/customers/teimo.png" id="16_5k0ak"]
 [ext_resource type="Texture2D" uid="uid://dv17ky5wwgivm" path="res://sprites/bg.png" id="16_idpk0"]
 [ext_resource type="Texture2D" uid="uid://pfogw8v8wb3i" path="res://sprites/bg_table.png" id="17_dw52x"]
+[ext_resource type="Texture2D" uid="uid://dbw4idh7lx7i5" path="res://sprites/drying_rack.png" id="19_556r4"]
 [ext_resource type="Script" uid="uid://bian2r2gc4dfi" path="res://scripts/customers/customer_queue.gd" id="21_5k0ak"]
 [ext_resource type="Script" uid="uid://bq1dhdemo82qh" path="res://scripts/ui/slot_container_panel.gd" id="21_h6wmr"]
 [ext_resource type="Script" uid="uid://dpb4ex1ttm0ug" path="res://scripts/ui/customer_drop_target.gd" id="21_pqd0y"]
@@ -45,7 +50,7 @@ func _ready() -> void:
 	hand_panel.configure(
 		Game.hand,
 		\"Рука\",
-		3
+		5
 	)
 
 
@@ -68,6 +73,24 @@ func get_switch_button_text() -> String:
 	else:
 		return \"На кухню\"
 "
+
+[sub_resource type="Resource" id="Resource_3ies3"]
+script = ExtResource("2_wu01b")
+item = ExtResource("3_3ies3")
+amount = 10
+metadata/_custom_type_script = "uid://dsbvh87t0v2j5"
+
+[sub_resource type="Resource" id="Resource_xy2fk"]
+script = ExtResource("2_wu01b")
+item = ExtResource("4_xy2fk")
+amount = 10
+metadata/_custom_type_script = "uid://dsbvh87t0v2j5"
+
+[sub_resource type="Resource" id="Resource_ctd54"]
+script = ExtResource("2_wu01b")
+item = ExtResource("5_3ies3")
+amount = 10
+metadata/_custom_type_script = "uid://dsbvh87t0v2j5"
 
 [sub_resource type="GDScript" id="GDScript_r8ta2"]
 resource_name = "shop_level_manager"
@@ -261,9 +284,8 @@ font_size = 45
 script = SubResource("GDScript_12j5o")
 
 [node name="Cooking" type="Node2D" parent="." unique_id=1921250406]
-visible = false
 script = ExtResource("1_nngtn")
-starting_items = Array[ExtResource("2_cmcjb")]([ExtResource("3_556r4"), ExtResource("3_556r4"), ExtResource("3_556r4"), ExtResource("4_7agi7"), ExtResource("4_7agi7"), ExtResource("4_7agi7"), ExtResource("5_kih21"), ExtResource("5_kih21"), ExtResource("5_kih21")])
+starting_items = Array[ExtResource("2_wu01b")]([SubResource("Resource_3ies3"), SubResource("Resource_xy2fk"), SubResource("Resource_ctd54")])
 
 [node name="TextureRect" type="TextureRect" parent="Cooking" unique_id=327495453]
 self_modulate = Color(1, 1, 1, 0.5137255)
@@ -275,7 +297,13 @@ texture = ExtResource("13_8gofh")
 
 [node name="CuttingBoard" type="Node" parent="Cooking/Stations" unique_id=2101592655]
 script = ExtResource("11_82cfe")
-recipes = Array[ExtResource("8_3ies3")]([ExtResource("9_xy2fk")])
+save_id = &"cutting_board"
+recipes = Array[ExtResource("8_3ies3")]([ExtResource("9_xy2fk"), ExtResource("10_wu01b"), ExtResource("11_3ies3")])
+
+[node name="DryingRack" type="Node" parent="Cooking/Stations" unique_id=344786500]
+script = ExtResource("11_82cfe")
+save_id = &"drying_rack"
+recipes = Array[ExtResource("8_3ies3")]([ExtResource("12_xy2fk")])
 
 [node name="StationScreens" type="Node" parent="Cooking" unique_id=38715876]
 
@@ -295,6 +323,29 @@ offset_bottom = 83.0
 text = "Закрыть"
 
 [node name="CraftingStationPanel" type="PanelContainer" parent="Cooking/StationScreens/CuttingBoardScreen" unique_id=615265619]
+offset_left = 459.0
+offset_top = 192.0
+offset_right = 978.0
+offset_bottom = 550.0
+script = ExtResource("12_8gofh")
+
+[node name="DryingRackScreen" type="CanvasLayer" parent="Cooking/StationScreens" unique_id=1353916595]
+visible = false
+
+[node name="Background" type="TextureRect" parent="Cooking/StationScreens/DryingRackScreen" unique_id=1634146556]
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("15_cmcjb")
+expand_mode = 1
+
+[node name="CloseButton" type="Button" parent="Cooking/StationScreens/DryingRackScreen" unique_id=283555684]
+offset_left = 1114.0
+offset_top = 27.0
+offset_right = 1243.0
+offset_bottom = 83.0
+text = "Закрыть"
+
+[node name="CraftingStationPanel" type="PanelContainer" parent="Cooking/StationScreens/DryingRackScreen" unique_id=327106761]
 offset_left = 459.0
 offset_top = 192.0
 offset_right = 978.0
@@ -340,6 +391,22 @@ texture_normal = ExtResource("6_pnhnk")
 ignore_texture_size = true
 stretch_mode = 0
 
+[node name="Label3" type="Label" parent="Cooking" unique_id=372704569]
+offset_left = 513.0
+offset_top = 188.0
+offset_right = 669.0
+offset_bottom = 211.0
+text = "Стойка для сушки"
+
+[node name="DryingRackButton" type="TextureButton" parent="Cooking" unique_id=199015201]
+offset_left = 506.0
+offset_top = 225.0
+offset_right = 663.0
+offset_bottom = 382.0
+texture_normal = ExtResource("19_556r4")
+ignore_texture_size = true
+stretch_mode = 0
+
 [node name="Label2" type="Label" parent="Cooking" unique_id=462243506]
 offset_left = 965.0
 offset_top = 184.0
@@ -358,6 +425,7 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Shop" type="Node2D" parent="." unique_id=1380277365]
+visible = false
 script = SubResource("GDScript_r8ta2")
 
 [node name="CustomerSprite" type="Sprite2D" parent="Shop" unique_id=1500810103]

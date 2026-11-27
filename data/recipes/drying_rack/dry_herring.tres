@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3 uid="uid://dusiml1clhmcm"]
+
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_rwwoo"]
+[ext_resource type="Resource" uid="uid://bjp7mdhihsek5" path="res://data/items/raw_herring.tres" id="2_go40c"]
+[ext_resource type="Script" uid="uid://c6bhfde80t5it" path="res://scripts/crafting/recipe_def.gd" id="2_kpudc"]
+[ext_resource type="Resource" uid="uid://cuhjtq5ivqwcu" path="res://data/items/dried_herring.tres" id="3_sysuh"]
+
+[resource]
+script = ExtResource("2_kpudc")
+id = &"dry_herring"
+inputs = Array[ExtResource("1_rwwoo")]([ExtResource("2_go40c")])
+output = ExtResource("3_sysuh")
+metadata/_custom_type_script = "uid://c6bhfde80t5it"

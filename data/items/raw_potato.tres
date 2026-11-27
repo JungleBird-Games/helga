@@ -1,12 +1,11 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c7xtxb0al3o7b"]
 
-[ext_resource type="Texture2D" uid="uid://dmabsk5mbd24s" path="res://sprites/fish/cod/full.png" id="1_fukds"]
-[ext_resource type="Script" uid="uid://bml2xgpbh251c" path="res://scripts/items/item_def.gd" id="1_whyw1"]
+[ext_resource type="Texture2D" uid="uid://bcsiiuu2rdw8l" path="res://sprites/items/raw_potato.png" id="1_fukds"]
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_whyw1"]
 
 [resource]
 script = ExtResource("1_whyw1")
 id = &"raw_potato"
-display_name = "Raw Potato"
+display_name = "Сырой картофель"
 icon = ExtResource("1_fukds")
 sell_price = 2
-metadata/_custom_type_script = "uid://cqjm84pf7n14"

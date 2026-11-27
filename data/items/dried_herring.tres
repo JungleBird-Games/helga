@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cuhjtq5ivqwcu"]
+
+[ext_resource type="Texture2D" uid="uid://b8mq2xymt81s2" path="res://sprites/dishes/dried_herring.png" id="1_oaktm"]
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_uto1j"]
+
+[resource]
+script = ExtResource("1_uto1j")
+id = &"dried_herring"
+display_name = "Сушённая сельдь"
+icon = ExtResource("1_oaktm")
+sell_price = 100
+metadata/_custom_type_script = "uid://chxirodc2rxw1"

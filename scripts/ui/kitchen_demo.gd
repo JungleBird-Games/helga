@@ -33,6 +33,7 @@ func _add_starting_items() -> void:
 		if remaining > 0:
 			push_warning("Не удалось поместить %d предметов %s в тестовый инвентарь" % [remaining, entry.item.display_name])
 
+
 func _create_station() -> void:
 	station = CraftingStation.new()
 	station.name = "DemoStation"

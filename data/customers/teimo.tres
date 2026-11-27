@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_jkik0")
 id = &"teimo"
-display_name = "Teimo"
+display_name = "Теимо"
 portrait = ExtResource("2_dy4at")
 order_pool = ExtResource("1_bwgpo")
 metadata/_custom_type_script = "uid://cyttvk143e316"

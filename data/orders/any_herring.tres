@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3 uid="uid://cnqpsguee7gg5"]
+
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_ei8rw"]
+[ext_resource type="Script" uid="uid://c17lggycioqw2" path="res://scripts/customers/order_def.gd" id="2_txc7k"]
+[ext_resource type="Resource" uid="uid://bjp7mdhihsek5" path="res://data/items/raw_herring.tres" id="2_yrxtw"]
+[ext_resource type="Resource" uid="uid://cm1gskupi4lh8" path="res://data/items/filleted_herring.tres" id="3_jxny4"]
+[ext_resource type="Resource" uid="uid://cuhjtq5ivqwcu" path="res://data/items/dried_herring.tres" id="4_6ugee"]
+
+[resource]
+script = ExtResource("2_txc7k")
+id = &"any_herring"
+possible_items = Array[ExtResource("1_ei8rw")]([ExtResource("2_yrxtw"), ExtResource("3_jxny4"), ExtResource("4_6ugee")])
+metadata/_custom_type_script = "uid://c17lggycioqw2"

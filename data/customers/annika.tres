@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CustomerDef" format=3 uid="uid://bafnnjjhq10aw"]
+
+[ext_resource type="Script" uid="uid://cyttvk143e316" path="res://scripts/customers/customer_def.gd" id="1_yb1dw"]
+
+[resource]
+script = ExtResource("1_yb1dw")
+id = &"annika"
+display_name = "Анника"
+metadata/_custom_type_script = "uid://cyttvk143e316"

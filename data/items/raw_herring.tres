@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bjp7mdhihsek5"]
+
+[ext_resource type="Texture2D" uid="uid://do7loq0rxs76d" path="res://sprites/herring_raw.png" id="1_4f735"]
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_km4he"]
+
+[resource]
+script = ExtResource("1_km4he")
+id = &"raw_herring"
+display_name = "Сырая сельдь"
+icon = ExtResource("1_4f735")
+sell_price = 15
+metadata/_custom_type_script = "uid://chxirodc2rxw1"

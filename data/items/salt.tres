@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ccrgyfif18oxa"]
+
+[ext_resource type="Texture2D" uid="uid://deuw5mgl2d4v1" path="res://sprites/items/salt.png" id="1_8h67f"]
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_j522s"]
+
+[resource]
+script = ExtResource("1_j522s")
+id = &"salt"
+display_name = "Соль"
+icon = ExtResource("1_8h67f")
+metadata/_custom_type_script = "uid://chxirodc2rxw1"

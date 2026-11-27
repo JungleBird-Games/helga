@@ -258,7 +258,6 @@ scale = Vector2(0.35, 0.35)
 texture = ExtResource("6_pnhnk")
 
 [node name="Table" type="Sprite2D" parent="Cooking" unique_id=1459039315]
-visible = false
 self_modulate = Color(0.21176471, 1, 1, 1)
 position = Vector2(1048, 205)
 texture = ExtResource("6_pnhnk")
@@ -276,7 +275,6 @@ position = Vector2(148, 178.00002)
 scale = Vector2(0.455, 0.455)
 
 [node name="Shop" type="Node2D" parent="." unique_id=1380277365]
-visible = false
 script = SubResource("GDScript_r8ta2")
 allowed_customers = Array[ExtResource("11_53r2q")]([ExtResource("12_luodc"), ExtResource("13_1cgv8"), ExtResource("14_hcs0j")])
 customer_prefab = ExtResource("15_t205d")
@@ -377,7 +375,6 @@ libraries/ = SubResource("AnimationLibrary_1sjcd")
 autoplay = &"fade_out"
 
 [node name="Label" type="Label" parent="." unique_id=1493317325]
-visible = false
 offset_left = 624.0
 offset_top = 8.0
 offset_right = 822.0
@@ -396,6 +393,7 @@ text = "смена локации"
 script = SubResource("GDScript_nngtn")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=476514368]
+visible = false
 
 [node name="GridContainer" type="GridContainer" parent="CanvasLayer" unique_id=1787843094]
 offset_left = 645.0

@@ -1,27 +1,45 @@
 class_name Knife
-extends Node2D
+extends Tool
 
-@onready var sprite: Sprite2D = $Sprite2D
-@onready var hover_area = $Area2D
-@onready var tip_label = $TipLabel
-"res://Scenes/knife.tscn"
+var lmb_hold: bool = false;
+var rmb_hold: bool = false;
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	tip_label.text = "Knife"
-	hover_area.mouse_entered.connect(show_tip)
-	hover_area.mouse_exited.connect(hide_tip)
-	hover_area.input_event.connect(
-		func (viewport: Node, event: InputEvent, shape_idx: int):
-			on_knife_clicked(viewport, event, shape_idx)
-	)
+	super();
+	hover_area.input_event.connect(_on_hover_area_input_event);
 
-func on_knife_clicked(viewport: Node, event: InputEvent, shape_idx: int):
+
+func _process(_delta: float) -> void:
+	super(_delta);
+	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_end_lmb_hold();
+		return;
+
+
+
+func _on_hover_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		$"/root/Level/Cooking".fillet_current_fish()
+		_start_lmb_hold();
 
-func show_tip():
-	tip_label.visible = true
 
-func hide_tip():
-	tip_label.visible = false
+func _start_lmb_hold() -> void:
+	if lmb_hold:
+		return;
+
+	lmb_hold = true;
+	slice();
+
+
+func _end_lmb_hold() -> void:
+	if not lmb_hold:
+		return;
+
+	lmb_hold = false;
+	sprite.skew = 0;
+
+
+func slice():
+	if equipped and lmb_hold:
+		sprite.skew = -0.45;

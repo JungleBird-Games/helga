@@ -17,10 +17,7 @@ func _ready() -> void:
 	
 	hover_area.mouse_entered.connect(show_tip)
 	hover_area.mouse_exited.connect(hide_tip)
-	hover_area.input_event.connect(
-		func (viewport: Node, event: InputEvent, shape_idx: int):
-			on_fish_clicked(viewport, event, shape_idx)
-	)
+	hover_area.input_event.connect(on_fish_clicked)
 
 func show_tip():
 	tip_label.visible = true
@@ -31,7 +28,7 @@ func hide_tip():
 func on_fish_clicked(viewport: Node, event: InputEvent, shape_idx: int):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		$"/root/Level/Cooking".put_fish_on_board(self)
-		
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

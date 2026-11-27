@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cw1n0osn673l3"]
+
+[ext_resource type="Script" uid="uid://cxmq7ox5wf3w2" path="res://Scripts/tool.gd" id="1_fqtr4"]
+[ext_resource type="Texture2D" uid="uid://b3yn333481r5w" path="res://Sprites/placeholder.png" id="2_vue5m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ckll"]
+size = Vector2(204, 204)
+
+[node name="Tool" type="Node2D" unique_id=584208195]
+script = ExtResource("1_fqtr4")
+
+[node name="Label" type="Label" parent="." unique_id=428127542]
+offset_left = -82.0
+offset_top = 104.0
+offset_right = 84.0
+offset_bottom = 154.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=108636236]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_vue5m")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=848130337]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1905599392]
+shape = SubResource("RectangleShape2D_6ckll")

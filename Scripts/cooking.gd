@@ -8,6 +8,12 @@ extends Node2D
 @onready var cutting_board_view: CraftingStationPanel = $StationScreens/CuttingBoardScreen/CraftingStationPanel
 @onready var cutting_board_screen: CanvasLayer = $StationScreens/CuttingBoardScreen
 
+@onready var drying_rack: CraftingStation = $Stations/DryingRack
+@onready var drying_rack_screen: CanvasLayer = $StationScreens/DryingRackScreen
+@onready var drying_rack_view: CraftingStationPanel = $StationScreens/DryingRackScreen/CraftingStationPanel
+
+@onready var inventory_panel = $StationScreens/InventoryScreen/InventoryPanel
+@onready var inventory_screen = $StationScreens/InventoryScreen
 
 
 func _ready() -> void:
@@ -28,10 +34,6 @@ func _set_up_crafting_stations() -> void:
 	)
 	
 	# Настройка стойки для сушки
-	var drying_rack: CraftingStation = $Stations/DryingRack
-	var drying_rack_screen: CanvasLayer = $StationScreens/DryingRackScreen
-	var drying_rack_view: CraftingStationPanel = $StationScreens/DryingRackScreen/CraftingStationPanel
-	
 	drying_rack.name = "Стойка для сушки"
 	drying_rack.input_slot_count = 3
 	drying_rack_view.configure(drying_rack)
@@ -44,17 +46,16 @@ func _set_up_crafting_stations() -> void:
 	
 	# Настройка инвентаря
 	_add_starting_items()
-	var inventory_panel = $StationScreens/InventoryScreen/InventoryPanel
 	inventory_panel.configure(
 		Game.inventory,
 		"Инвентарь",
 		5
 	)
 	$StationScreens/InventoryScreen/CloseButton.pressed.connect(
-		func(): _hide_screen($StationScreens/InventoryScreen)
+		func(): _hide_screen(inventory_screen)
 	)
 	$InventoryButton.pressed.connect(
-		func(): _show_screen($StationScreens/InventoryScreen)
+		func(): _show_screen(inventory_screen)
 	)
 
 
@@ -68,9 +69,15 @@ func _add_starting_items() -> void:
 			push_warning("Не удалось поместить %d предметов %s в тестовый инвентарь" % [remaining, entry.item.display_name])
 
 
-func _show_screen(screen: CanvasLayer):
+func _show_screen(screen: CanvasLayer) -> void:
 	screen.show()
 
 
-func _hide_screen(screen: CanvasLayer):
+func _hide_screen(screen: CanvasLayer) -> void:
 	screen.hide()
+
+
+func hide_all_screens() -> void:
+	_hide_screen(cutting_board_screen)
+	_hide_screen(drying_rack_screen)
+	_hide_screen(inventory_screen)

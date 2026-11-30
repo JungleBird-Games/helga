@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cw1n0osn673l3"]
 
-[ext_resource type="Script" uid="uid://cxmq7ox5wf3w2" path="res://Scripts/tool.gd" id="1_fqtr4"]
-[ext_resource type="Texture2D" uid="uid://b3yn333481r5w" path="res://Sprites/placeholder.png" id="2_vue5m"]
+[ext_resource type="Script" uid="uid://cxmq7ox5wf3w2" path="res://scripts/tool.gd" id="1_fqtr4"]
+[ext_resource type="Texture2D" uid="uid://b3yn333481r5w" path="res://sprites/placeholder.png" id="2_vue5m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6ckll"]
 size = Vector2(204, 204)

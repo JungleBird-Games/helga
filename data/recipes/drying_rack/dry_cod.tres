@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3 uid="uid://xg3fwufyt2ud"]
+
+[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_y46fi"]
+[ext_resource type="Resource" uid="uid://cp0sbg38c50r1" path="res://data/items/raw_cod.tres" id="2_8g6fd"]
+[ext_resource type="Script" uid="uid://c6bhfde80t5it" path="res://scripts/crafting/recipe_def.gd" id="2_doqid"]
+[ext_resource type="Resource" uid="uid://ccrgyfif18oxa" path="res://data/items/salt.tres" id="3_ifgqe"]
+
+[resource]
+script = ExtResource("2_doqid")
+inputs = Array[ExtResource("1_y46fi")]([ExtResource("2_8g6fd"), ExtResource("3_ifgqe")])
+metadata/_custom_type_script = "uid://c6bhfde80t5it"

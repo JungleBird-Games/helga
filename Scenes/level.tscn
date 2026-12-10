@@ -18,7 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://dpf4qprhypvtg" path="res://sprites/crafting_stations/fridge.jpg" id="14_5k0ak"]
 [ext_resource type="Texture2D" uid="uid://bbqwdogxhlmhs" path="res://sprites/fridge.png" id="14_pqd0y"]
 [ext_resource type="Texture2D" uid="uid://c0t7vx54ofmns" path="res://sprites/crafting_stations/drying_rack.png" id="15_cmcjb"]
-[ext_resource type="Texture2D" uid="uid://b5gwbit3frbuy" path="res://sprites/customers/teimo.png" id="16_5k0ak"]
+[ext_resource type="Texture2D" uid="uid://b5gwbit3frbuy" path="res://sprites/customers/old/teimo.png" id="16_5k0ak"]
 [ext_resource type="Texture2D" uid="uid://dv17ky5wwgivm" path="res://sprites/bg.png" id="16_idpk0"]
 [ext_resource type="Texture2D" uid="uid://pfogw8v8wb3i" path="res://sprites/bg_table.png" id="17_dw52x"]
 [ext_resource type="Texture2D" uid="uid://dbw4idh7lx7i5" path="res://sprites/drying_rack.png" id="19_556r4"]

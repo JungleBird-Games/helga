@@ -2,7 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://no0wcnvbht3r" path="res://data/orders/any_cod.tres" id="1_bwgpo"]
 [ext_resource type="Script" uid="uid://cyttvk143e316" path="res://scripts/customers/customer_def.gd" id="1_jkik0"]
-[ext_resource type="Texture2D" uid="uid://b5gwbit3frbuy" path="res://sprites/customers/teimo.png" id="2_dy4at"]
+[ext_resource type="Texture2D" uid="uid://bulme47vrpny3" path="res://sprites/customers/teimo.png" id="2_dy4at"]
 
 [resource]
 script = ExtResource("1_jkik0")

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CustomerDef" format=3 uid="uid://c7yl7gjfue32u"]
 
 [ext_resource type="Resource" uid="uid://no0wcnvbht3r" path="res://data/orders/any_cod.tres" id="1_sk6e1"]
-[ext_resource type="Texture2D" uid="uid://csuqw5cgmrd6u" path="res://sprites/customers/petra.png" id="1_tpsti"]
+[ext_resource type="Texture2D" uid="uid://b50aad05i2414" path="res://sprites/customers/petra.png" id="1_tpsti"]
 [ext_resource type="Script" uid="uid://cyttvk143e316" path="res://scripts/customers/customer_def.gd" id="1_wy52l"]
 
 [resource]

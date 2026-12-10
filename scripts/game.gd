@@ -2,9 +2,11 @@ extends Node
 
 ## Autoload Game: общее состояние игрока и предмет, удерживаемый курсором.
 signal money_changed(current_money: int)
+signal reputation_changed(current_reputation: int)
 signal cursor_changed
 
 var money: int = 0
+var reputation: int = 0
 var inventory: Inventory
 var hand: PlayerHand
 var cursor_stack: ItemStack
@@ -23,6 +25,7 @@ func _ready() -> void:
 	add_child(hand)
 	_build_cursor_view()
 	money_changed.emit(money)
+	reputation_changed.emit(reputation)
 	cursor_changed.emit()
 
 func _process(_delta: float) -> void:
@@ -32,6 +35,10 @@ func _process(_delta: float) -> void:
 func add_money(amount: int) -> void:
 	money = maxi(0, money + amount)
 	money_changed.emit(money)
+
+func add_reputation(amount: int) -> void:
+	reputation = clampi(reputation + amount, 0, 1000)
+	reputation_changed.emit(reputation)
 
 ## Клик по слоту. ЛКМ берёт/кладёт стопку, ПКМ — один предмет.
 func click_slot(container: SlotContainer, index: int, right_click: bool = false) -> void:
@@ -105,6 +112,7 @@ func save_state() -> Dictionary:
 		cursor_data = {"item_path": cursor_stack.item.resource_path, "amount": cursor_stack.amount}
 	return {
 		"money": money,
+		"reputation": reputation,
 		"inventory": inventory.serialize_slots(),
 		"hand": hand.serialize_slots(),
 		"cursor": cursor_data
@@ -112,6 +120,7 @@ func save_state() -> Dictionary:
 
 func load_state(data: Dictionary) -> void:
 	money = int(data.get("money", 0))
+	reputation = clampi(int(data.get("reputation", 0)), 0, 1000)
 	inventory.restore_slots(data.get("inventory", []))
 	hand.restore_slots(data.get("hand", []))
 	cursor_stack = null
@@ -123,6 +132,7 @@ func load_state(data: Dictionary) -> void:
 		if item != null and amount > 0:
 			cursor_stack = ItemStack.new(item, mini(amount, item.max_stack_size))
 	money_changed.emit(money)
+	reputation_changed.emit(reputation)
 	cursor_changed.emit()
 
 func _input(event: InputEvent) -> void:

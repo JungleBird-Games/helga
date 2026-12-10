@@ -1,16 +1,18 @@
 extends Control
 
 ## Тестовая сцена для инвентаря, крафтинга и очереди клиентов.
-## Все стартовые количества и расписания назначаются через Inspector.
+## Стартовые предметы, уровни клиентов и длина очереди назначаются через Inspector.
 @export var station_recipes: Array[RecipeDef] = []
 @export var starting_items: Array[StartingItemDef] = []
-@export var daily_schedules: Array[DayScheduleDef] = []
+@export var customer_levels: Array[CustomerLevelDef] = []
+@export_range(1, 100, 1) var daily_customer_count: int = 10
 @export_range(1, 365, 1) var test_day_number: int = 1
 @export_range(1, 12, 1) var station_input_count: int = 3
 
 var station: CraftingStation
 var customer_queue: CustomerQueue
 var money_label: Label
+var reputation_label: Label
 var queue_status_label: Label
 var customer_status_label: Label
 var customer_target: CustomerDropTarget
@@ -23,7 +25,10 @@ func _ready() -> void:
 
 	if not Game.money_changed.is_connected(_update_money):
 		Game.money_changed.connect(_update_money)
+	if not Game.reputation_changed.is_connected(_update_reputation):
+		Game.reputation_changed.connect(_update_reputation)
 	_update_money(Game.money)
+	_update_reputation(Game.reputation)
 
 func _add_starting_items() -> void:
 	for entry in starting_items:
@@ -32,7 +37,6 @@ func _add_starting_items() -> void:
 		var remaining := Game.inventory.add_item(entry.item, entry.amount)
 		if remaining > 0:
 			push_warning("Не удалось поместить %d предметов %s в тестовый инвентарь" % [remaining, entry.item.display_name])
-
 
 func _create_station() -> void:
 	station = CraftingStation.new()
@@ -46,7 +50,8 @@ func _create_customer_queue() -> void:
 	customer_queue = CustomerQueue.new()
 	customer_queue.name = "DemoCustomerQueue"
 	customer_queue.save_id = &"demo_customer_queue"
-	customer_queue.daily_schedules = daily_schedules
+	customer_queue.levels = customer_levels
+	customer_queue.daily_customer_count = daily_customer_count
 	customer_queue.customer_arrived.connect(_on_customer_arrived)
 	customer_queue.customer_finished.connect(_on_customer_finished)
 	customer_queue.day_finished.connect(_on_day_finished)
@@ -69,6 +74,9 @@ func _build_ui() -> void:
 
 	money_label = Label.new()
 	root.add_child(money_label)
+	reputation_label = Label.new()
+	root.add_child(reputation_label)
+	_update_reputation(Game.reputation)
 
 	var save_row := HBoxContainer.new()
 	root.add_child(save_row)
@@ -93,7 +101,7 @@ func _build_ui() -> void:
 	queue_box.add_child(queue_buttons)
 	_add_action_button(queue_buttons, "Начать / перезапустить день", func():
 		customer_target.configure(null)
-		customer_queue.start_day_number(test_day_number)
+		customer_queue.start_day(test_day_number)
 	)
 	_update_queue_status("Назначь расписание в Inspector и нажми «Начать день»")
 
@@ -123,13 +131,13 @@ func _on_customer_arrived(customer: Customer) -> void:
 	customer_target.configure(customer)
 	var customer_name := customer.customer_def.display_name if customer.customer_def != null else "Клиент"
 	var order_name := customer.requested_item.display_name if customer.requested_item != null else "не задан"
-	customer_status_label.text = "Сейчас обслуживается: %s — заказ: %s — отношение: %d/100" % [customer_name, order_name, customer.attitude]
+	customer_status_label.text = "Сейчас обслуживается: %s — заказ: %s" % [customer_name, order_name]
 	_update_queue_status("День %d · следующий клиент №%d" % [test_day_number, customer_queue.next_customer_index])
 
 func _on_customer_finished(customer: Customer, correct: bool) -> void:
 	var customer_name := customer.customer_def.display_name if customer.customer_def != null else "Клиент"
 	var result := "заказ выполнен верно" if correct else "выдано неправильное блюдо"
-	customer_status_label.text = "%s: %s. Итоговое отношение: %d/100" % [customer_name, result, customer.attitude]
+	customer_status_label.text = "%s: %s" % [customer_name, result]
 	customer_target.configure(null)
 
 func _on_day_finished(day_number: int) -> void:
@@ -143,3 +151,7 @@ func _update_queue_status(value: String) -> void:
 func _update_money(value: int) -> void:
 	if money_label != null:
 		money_label.text = "Деньги: %d" % value
+
+func _update_reputation(value: int) -> void:
+	if reputation_label != null:
+		reputation_label.text = "Репутация: %d/1000 · уровень %d" % [value, customer_queue.get_level_by_reputation(value)]

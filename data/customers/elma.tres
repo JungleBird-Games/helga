@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="CustomerDef" format=3 uid="uid://83j2gdlxbta5"]
 
 [ext_resource type="Texture2D" uid="uid://dgkxrp6xj8mkx" path="res://sprites/customers/elma.png" id="1_isxqf"]
-[ext_resource type="Script" uid="uid://cyttvk143e316" path="res://scripts/customers/customer_def.gd" id="1_x5m5s"]
+[ext_resource type="Script" uid="uid://inoj1i0sd4eb" path="res://scripts/customers/order_def.gd" id="1_vnpfr"]
+[ext_resource type="Script" uid="uid://0fu10leemxsb" path="res://scripts/customers/customer_def.gd" id="1_x5m5s"]
+[ext_resource type="Resource" uid="uid://cnqpsguee7gg5" path="res://data/orders/any_herring.tres" id="2_w6ya2"]
 
 [resource]
 script = ExtResource("1_x5m5s")
 id = &"elma"
 display_name = "Эльма"
 portrait = ExtResource("1_isxqf")
-metadata/_custom_type_script = "uid://cyttvk143e316"
+order_pools = Array[ExtResource("1_vnpfr")]([ExtResource("2_w6ya2")])

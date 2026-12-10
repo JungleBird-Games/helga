@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="CustomerDef" format=3 uid="uid://bhp4lwxfextwm"]
 
-[ext_resource type="Resource" uid="uid://no0wcnvbht3r" path="res://data/orders/any_cod.tres" id="1_bwgpo"]
-[ext_resource type="Script" uid="uid://cyttvk143e316" path="res://scripts/customers/customer_def.gd" id="1_jkik0"]
+[ext_resource type="Script" uid="uid://inoj1i0sd4eb" path="res://scripts/customers/order_def.gd" id="1_dy4at"]
+[ext_resource type="Script" uid="uid://0fu10leemxsb" path="res://scripts/customers/customer_def.gd" id="1_jkik0"]
+[ext_resource type="Resource" uid="uid://cnqpsguee7gg5" path="res://data/orders/any_herring.tres" id="2_dlkob"]
 [ext_resource type="Texture2D" uid="uid://bulme47vrpny3" path="res://sprites/customers/teimo.png" id="2_dy4at"]
 
 [resource]
@@ -9,5 +10,4 @@ script = ExtResource("1_jkik0")
 id = &"teimo"
 display_name = "Теимо"
 portrait = ExtResource("2_dy4at")
-order_pool = ExtResource("1_bwgpo")
-metadata/_custom_type_script = "uid://cyttvk143e316"
+order_pools = Array[ExtResource("1_dy4at")]([ExtResource("2_dlkob")])

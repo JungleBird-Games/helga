@@ -31,7 +31,7 @@ func save_game() -> bool:
 		if is_instance_valid(queue):
 			queue_data[String(key)] = queue.save_state()
 	var data := {
-		"version": 1,
+		"version": 2,
 		"game": Game.save_state(),
 		"stations": station_data,
 		"customer_queues": queue_data
@@ -57,7 +57,7 @@ func load_game() -> bool:
 		push_error("SaveManager: файл сохранения повреждён или имеет неверный формат")
 		return false
 	var data: Dictionary = parsed
-	if int(data.get("version", 0)) != 1:
+	if int(data.get("version", 0)) != 2:
 		push_error("SaveManager: неподдерживаемая версия сохранения")
 		return false
 	Game.load_state(data.get("game", {}))

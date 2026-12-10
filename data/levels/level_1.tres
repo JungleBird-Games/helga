@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CustomerLevelDef" format=3 uid="uid://caygww4k00kg7"]
+
+[ext_resource type="Script" uid="uid://0fu10leemxsb" path="res://scripts/customers/customer_def.gd" id="1_5gghx"]
+[ext_resource type="Script" uid="uid://c68gvykb3syvm" path="res://scripts/customers/customer_level_def.gd" id="2_3fnvu"]
+[ext_resource type="Resource" uid="uid://bafnnjjhq10aw" path="res://data/customers/annika.tres" id="2_3u61q"]
+[ext_resource type="Resource" uid="uid://83j2gdlxbta5" path="res://data/customers/elma.tres" id="3_8p1tc"]
+
+[resource]
+script = ExtResource("2_3fnvu")
+level = 1
+added_customers = Array[ExtResource("1_5gghx")]([ExtResource("2_3u61q"), ExtResource("3_8p1tc")])
+metadata/_custom_type_script = "uid://c68gvykb3syvm"

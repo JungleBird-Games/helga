@@ -19,7 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Game="*uid://6sbqgyv7j5ld"
-SaveManager="*uid://dq4uv3kxjjelg"
+SaveManager="*uid://drltd0865lg0s"
 
 [display]
 

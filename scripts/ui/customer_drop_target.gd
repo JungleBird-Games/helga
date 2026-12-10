@@ -48,5 +48,5 @@ func refresh() -> void:
 	else:
 		message_label.text = "%s хочет: %s\nКликни сюда, удерживая предмет на курсоре" % [customer.customer_def.display_name, customer.requested_item.display_name]
 
-func _on_customer_served(correct: bool, _item: ItemDef, attitude: int) -> void:
-	message_label.text = ("Верный заказ!" if correct else "Неверное блюдо!") + "\nОтношение клиента: %d/100" % attitude
+func _on_customer_served(correct: bool, _item: ItemDef) -> void:
+	message_label.text = "Верный заказ!" if correct else "Неверное блюдо!"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c6t5eqom0jdoe"]
+
+[ext_resource type="Texture2D" uid="uid://d0mwbkci2os4m" path="res://sprites/fish/eel/halibut/mackerel/flounder/perch/salmon/Atlantic_Salmon.png" id="1_rixoo"]
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_sr3sj"]
+
+[resource]
+script = ExtResource("1_sr3sj")
+id = &"raw_salmon"
+display_name = "Сырая сёмга"
+icon = ExtResource("1_rixoo")
+sell_price = 40
+metadata/_custom_type_script = "uid://kx8jcr7n0tpe"

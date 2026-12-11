@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b3n65p8fwr02w"]
+
+[ext_resource type="Texture2D" uid="uid://5v13yvbb6q61" path="res://sprites/fish/eel/halibut/mackerel/Atlantic_Mackerel.png" id="1_imth5"]
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="2_ua6s5"]
+
+[resource]
+script = ExtResource("2_ua6s5")
+id = &"raw_mackerel"
+display_name = "Сырая скумбрия"
+icon = ExtResource("1_imth5")
+sell_price = 25
+metadata/_custom_type_script = "uid://kx8jcr7n0tpe"

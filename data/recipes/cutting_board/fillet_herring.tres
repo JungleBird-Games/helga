@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="RecipeDef" format=3 uid="uid://cx0fkmpi4s11j"]
 
-[ext_resource type="Script" uid="uid://chxirodc2rxw1" path="res://scripts/items/item_def.gd" id="1_eeer8"]
-[ext_resource type="Script" uid="uid://c6bhfde80t5it" path="res://scripts/crafting/recipe_def.gd" id="2_ekfm0"]
-[ext_resource type="Resource" uid="uid://bjp7mdhihsek5" path="res://data/items/raw_herring.tres" id="2_rgvd7"]
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_eeer8"]
+[ext_resource type="Script" uid="uid://rsrh6t8mgwh4" path="res://scripts/crafting/recipe_def.gd" id="2_ekfm0"]
+[ext_resource type="Resource" uid="uid://bjp7mdhihsek5" path="res://data/items/fish/raw_herring.tres" id="2_rgvd7"]
 [ext_resource type="Resource" uid="uid://cm1gskupi4lh8" path="res://data/items/filleted_herring.tres" id="3_ibh5f"]
 
 [resource]

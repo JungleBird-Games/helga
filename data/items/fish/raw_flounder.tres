@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://8u76cao7yrsq"]
+
+[ext_resource type="Texture2D" uid="uid://rt3mhjitd0ye" path="res://sprites/fish/eel/halibut/mackerel/flounder/flounder.png" id="1_a2dye"]
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_fkv4a"]
+
+[resource]
+script = ExtResource("1_fkv4a")
+id = &"raw_flounder"
+display_name = "Сырая камбала"
+icon = ExtResource("1_a2dye")
+sell_price = 17
+metadata/_custom_type_script = "uid://kx8jcr7n0tpe"

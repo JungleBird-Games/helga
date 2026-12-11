@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://mprb0wivcnpe"]
+
+[ext_resource type="Texture2D" uid="uid://cbr0qf5wyxwxh" path="res://sprites/fish/eel/European_Eel.png" id="1_3hmoi"]
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_4x853"]
+
+[resource]
+script = ExtResource("1_4x853")
+id = &"raw_eel"
+display_name = "Сырой угорь"
+icon = ExtResource("1_3hmoi")
+sell_price = 55
+metadata/_custom_type_script = "uid://kx8jcr7n0tpe"

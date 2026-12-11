@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b014mhoetgxlk"]
+
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_1t75t"]
+
+[resource]
+script = ExtResource("1_1t75t")
+id = &"raw_squid"
+display_name = "Сырой кальмар"
+sell_price = 13
+metadata/_custom_type_script = "uid://kx8jcr7n0tpe"

@@ -13,6 +13,7 @@ func configure(source: SlotContainer, title: String, grid_columns: int = 4, acce
 	allow_drop = accepts_drop
 	if is_node_ready():
 		_rebuild()
+	theme = preload("res://helga_ui_theme.tres")
 
 func _ready() -> void:
 	_rebuild()

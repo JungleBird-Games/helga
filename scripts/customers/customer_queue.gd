@@ -15,9 +15,11 @@ var generated_queue: Array[CustomerDef] = []
 var next_customer_index: int = 0
 var active_customer: Customer
 
+
 func _ready() -> void:
 	if has_node("/root/SaveManager"):
 		SaveManager.register_customer_queue(self)
+
 
 func get_level_by_reputation(value: int = -1) -> int:
 	var reputation := Game.reputation if value < 0 else value
@@ -27,6 +29,7 @@ func get_level_by_reputation(value: int = -1) -> int:
 			result = maxi(result, level_def.level)
 	return clampi(result, 0, 6)
 
+
 func start_day(day_number: int) -> void:
 	if active_customer != null:
 		active_customer.queue_free()
@@ -35,6 +38,9 @@ func start_day(day_number: int) -> void:
 	current_level = get_level_by_reputation()
 	next_customer_index = 0
 	generated_queue.clear()
+	
+	# Вычисление количества посетителей в очереди
+	daily_customer_count = randi_range(levels[current_level-1].customer_number_range.x, levels[current_level-1].customer_number_range.y)
 
 	var available_customers: Array[CustomerDef] = []
 	for level_def in levels:
@@ -54,8 +60,10 @@ func start_day(day_number: int) -> void:
 		generated_queue.append(available_customers.pick_random())
 	_spawn_next_customer()
 
+
 func start_day_number(day_number: int) -> void:
 	start_day(day_number)
+
 
 func _spawn_next_customer() -> void:
 	if next_customer_index >= generated_queue.size():
@@ -74,6 +82,7 @@ func _spawn_next_customer() -> void:
 	active_customer.served.connect(_on_customer_served)
 	customer_arrived.emit(active_customer)
 
+
 func _on_customer_served(correct: bool, _item: ItemDef) -> void:
 	if active_customer == null:
 		return
@@ -82,6 +91,7 @@ func _on_customer_served(correct: bool, _item: ItemDef) -> void:
 	active_customer = null
 	finished.queue_free()
 	_spawn_next_customer.call_deferred()
+
 
 func save_state() -> Dictionary:
 	var queue_paths: Array[String] = []
@@ -94,6 +104,7 @@ func save_state() -> Dictionary:
 		"next_customer_index": next_customer_index,
 		"active_customer": active_customer.save_state() if active_customer != null else null
 	}
+
 
 func load_state(data: Dictionary) -> void:
 	if active_customer != null:

@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5v13yvbb6q61"
-path="res://.godot/imported/Atlantic_Mackerel.png-6ffb0af6092281f448f0512c5677c71f.ctex"
+uid="uid://b0ni0dmaw5f24"
+path="res://.godot/imported/Atlantic_Halibut.png-3ad659e553a852585d9c6884206ea911.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/fish/eel/halibut/mackerel/Atlantic_Mackerel.png"
-dest_files=["res://.godot/imported/Atlantic_Mackerel.png-6ffb0af6092281f448f0512c5677c71f.ctex"]
+source_file="res://sprites/fish/halibut/Atlantic_Halibut.png"
+dest_files=["res://.godot/imported/Atlantic_Halibut.png-3ad659e553a852585d9c6884206ea911.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

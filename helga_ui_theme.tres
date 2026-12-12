@@ -35,8 +35,20 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rh44"]
+bg_color = Color(0.4889835, 0.3661823, 0.19856936, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [resource]
 Button/fonts/font = ExtResource("1_8rh44")
 Button/styles/hover = SubResource("StyleBoxFlat_vmab3")
 Button/styles/normal = SubResource("StyleBoxFlat_50t1d")
 Button/styles/pressed = SubResource("StyleBoxFlat_u3lfl")
+Panel/styles/panel = SubResource("StyleBoxFlat_8rh44")

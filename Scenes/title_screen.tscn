@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cr5yudi1wwrqv" path="res://sprites/menu concept.png" id="1_fgkus"]
 [ext_resource type="Texture2D" uid="uid://b2rwowikvy70s" path="res://sprites/logo v1 black.png" id="2_sa3yf"]
+[ext_resource type="AudioStream" uid="uid://bbx8uwvo0leti" path="res://sounds/helga title theme.mp3" id="3_s4lrb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ahihw"]
 font_size = 118
@@ -50,3 +51,7 @@ script = SubResource("GDScript_ahihw")
 position = Vector2(640, 180)
 scale = Vector2(0.2915905, 0.29159048)
 texture = ExtResource("2_sa3yf")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1422710666]
+stream = ExtResource("3_s4lrb")
+autoplay = true

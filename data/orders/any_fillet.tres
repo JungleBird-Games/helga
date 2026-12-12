@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OrderDef" format=3 uid="uid://drpuximeqsf0i"]
+
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_mikpi"]
+[ext_resource type="Resource" uid="uid://dms1ux6ufjno4" path="res://data/items/filleted_cod.tres" id="2_5ajn5"]
+[ext_resource type="Resource" uid="uid://cm1gskupi4lh8" path="res://data/items/filleted_herring.tres" id="3_hhm1v"]
+[ext_resource type="Script" uid="uid://inoj1i0sd4eb" path="res://scripts/customers/order_def.gd" id="4_t5ldo"]
+
+[resource]
+script = ExtResource("4_t5ldo")
+id = &"any_fillet"
+possible_items = Array[ExtResource("1_mikpi")]([ExtResource("2_5ajn5"), ExtResource("3_hhm1v")])
+metadata/_custom_type_script = "uid://inoj1i0sd4eb"

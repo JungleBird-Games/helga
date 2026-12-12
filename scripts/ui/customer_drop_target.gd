@@ -12,6 +12,7 @@ func configure(value: Customer) -> void:
 	if is_node_ready():
 		_bind_customer()
 		refresh()
+	theme = preload("res://helga_ui_theme.tres")
 
 func _ready() -> void:
 	custom_minimum_size = Vector2(260, 110)

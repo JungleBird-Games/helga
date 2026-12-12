@@ -4,9 +4,13 @@
 [ext_resource type="Script" uid="uid://c68gvykb3syvm" path="res://scripts/customers/customer_level_def.gd" id="2_3fnvu"]
 [ext_resource type="Resource" uid="uid://bafnnjjhq10aw" path="res://data/customers/annika.tres" id="2_3u61q"]
 [ext_resource type="Resource" uid="uid://83j2gdlxbta5" path="res://data/customers/elma.tres" id="3_8p1tc"]
+[ext_resource type="Resource" uid="uid://o6brrcrxs5hi" path="res://data/customers/johannes.tres" id="4_3dfqs"]
+[ext_resource type="Resource" uid="uid://c7yl7gjfue32u" path="res://data/customers/petra.tres" id="5_kln2y"]
+[ext_resource type="Resource" uid="uid://bhp4lwxfextwm" path="res://data/customers/teimo.tres" id="6_tntgb"]
 
 [resource]
 script = ExtResource("2_3fnvu")
 level = 1
-added_customers = Array[ExtResource("1_5gghx")]([ExtResource("2_3u61q"), ExtResource("3_8p1tc")])
+added_customers = Array[ExtResource("1_5gghx")]([ExtResource("2_3u61q"), ExtResource("3_8p1tc"), ExtResource("4_3dfqs"), ExtResource("5_kln2y"), ExtResource("6_tntgb")])
+customer_number_range = Vector2i(3, 4)
 metadata/_custom_type_script = "uid://c68gvykb3syvm"

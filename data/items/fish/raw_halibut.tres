@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dobrt6viiag6x"]
 
 [ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_fy4xq"]
-[ext_resource type="Texture2D" uid="uid://b0ni0dmaw5f24" path="res://sprites/fish/eel/halibut/Atlantic_Halibut.png" id="1_wadcp"]
+[ext_resource type="Texture2D" uid="uid://b0ni0dmaw5f24" path="res://sprites/fish/halibut/Atlantic_Halibut.png" id="1_wadcp"]
 
 [resource]
 script = ExtResource("1_fy4xq")

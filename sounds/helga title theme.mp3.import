@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bbx8uwvo0leti"
+path="res://.godot/imported/helga title theme.mp3-0902322b2b13c241e5cb1d0761cec20b.mp3str"
+
+[deps]
+
+source_file="res://sounds/helga title theme.mp3"
+dest_files=["res://.godot/imported/helga title theme.mp3-0902322b2b13c241e5cb1d0761cec20b.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

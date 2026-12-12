@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dgoorv7rifndi"]
 
 [ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_gw51p"]
+[ext_resource type="Texture2D" uid="uid://24frboevk8i6" path="res://sprites/fish/mussel/mussel.png" id="1_isq8m"]
 
 [resource]
 script = ExtResource("1_gw51p")
 id = &"raw_mussel"
 display_name = "Сырая голубая мидия"
+icon = ExtResource("1_isq8m")
 sell_price = 10
 metadata/_custom_type_script = "uid://kx8jcr7n0tpe"

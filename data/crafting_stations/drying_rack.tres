@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CraftingStationDef" format=3 uid="uid://ckki4wjq825np"]
+
+[ext_resource type="Script" uid="uid://rsrh6t8mgwh4" path="res://scripts/crafting/recipe_def.gd" id="1_cubef"]
+[ext_resource type="Resource" uid="uid://dusiml1clhmcm" path="res://data/recipes/drying_rack/dry_herring.tres" id="2_6ft74"]
+[ext_resource type="Script" uid="uid://cnat3lcbpoj2x" path="res://scripts/crafting/crafting_station_def.gd" id="2_j6trx"]
+[ext_resource type="Resource" uid="uid://xg3fwufyt2ud" path="res://data/recipes/drying_rack/dry_cod.tres" id="3_cvjwc"]
+
+[resource]
+script = ExtResource("2_j6trx")
+id = &"darying_rack"
+display_name = "Стойка для высушивания"
+recipes = Array[ExtResource("1_cubef")]([ExtResource("2_6ft74"), ExtResource("3_cvjwc")])
+metadata/_custom_type_script = "uid://cnat3lcbpoj2x"

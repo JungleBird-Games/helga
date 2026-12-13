@@ -4,6 +4,11 @@ extends Node2D
 
 @export var starting_items: Array[StartingItemDef] = []
 
+@onready var buttons_container: CenterContainer = $ButtonsContainer
+@onready var cutting_board_button: Button = buttons_container.get_node("HBoxContainer/CuttingBoardButton")
+@onready var drying_rack_button: Button = buttons_container.get_node("HBoxContainer/DryingRackButton")
+@onready var inventory_button: Button = buttons_container.get_node("HBoxContainer/InventoryButton")
+
 @onready var cutting_board: CraftingStation = $Stations/CuttingBoard
 @onready var cutting_board_view: CraftingStationPanel = $StationScreens/CuttingBoardScreen/CraftingStationPanel
 @onready var cutting_board_screen: CanvasLayer = $StationScreens/CuttingBoardScreen
@@ -29,7 +34,7 @@ func _set_up_crafting_stations() -> void:
 	(cutting_board_screen.get_node("CloseButton") as Button).pressed.connect(
 		func(): _hide_screen(cutting_board_screen)
 	)
-	$CuttingBoardButton.pressed.connect(
+	cutting_board_button.pressed.connect(
 		func(): _show_screen(cutting_board_screen)
 	)
 	
@@ -40,7 +45,7 @@ func _set_up_crafting_stations() -> void:
 	(drying_rack_screen.get_node("CloseButton") as Button).pressed.connect(
 		func(): _hide_screen(drying_rack_screen)
 	)
-	$DryingRackButton.pressed.connect(
+	drying_rack_button.pressed.connect(
 		func(): _show_screen(drying_rack_screen)
 	)
 	
@@ -49,12 +54,12 @@ func _set_up_crafting_stations() -> void:
 	inventory_panel.configure(
 		Game.inventory,
 		"Инвентарь",
-		5
+		10
 	)
 	$StationScreens/InventoryScreen/CloseButton.pressed.connect(
 		func(): _hide_screen(inventory_screen)
 	)
-	$InventoryButton.pressed.connect(
+	inventory_button.pressed.connect(
 		func(): _show_screen(inventory_screen)
 	)
 

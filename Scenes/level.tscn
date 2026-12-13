@@ -161,6 +161,99 @@ item = ExtResource("15_svjb4")
 amount = 10
 metadata/_custom_type_script = "uid://c4r7friuhv3n1"
 
+[sub_resource type="GDScript" id="GDScript_c1pbi"]
+resource_name = "inventory_tutorial"
+script/source = "extends Control
+
+
+func _ready() -> void:
+	$\"../CloseButton\".pressed.connect(
+		func(): queue_free()
+	)
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_svjb4"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="Animation" id="Animation_svjb4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_c1pbi"]
+resource_name = "blinking"
+length = 0.3
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_535f6"]
+_data = {
+&"RESET": SubResource("Animation_svjb4"),
+&"blinking": SubResource("Animation_c1pbi")
+}
+
+[sub_resource type="GDScript" id="GDScript_535f6"]
+resource_name = "kitchen_tutorial_1"
+script/source = "extends Control
+
+
+func _ready() -> void:
+	$\"../ButtonsContainer/HBoxContainer/InventoryButton\".pressed.connect(
+		func():
+			$\"../KitchenTutorial2\".show()
+			queue_free()
+	)
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_535f6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+
+[sub_resource type="GDScript" id="GDScript_50fbu"]
+resource_name = "kitchen_tutorial_2"
+script/source = "extends Control
+
+
+func _ready() -> void:
+	$\"../ButtonsContainer/HBoxContainer/CuttingBoardButton\".pressed.connect(
+		func():
+			queue_free()
+	)
+	
+	$\"../ButtonsContainer/HBoxContainer/DryingRackButton\".pressed.connect(
+		func():
+			queue_free()
+	)
+"
+
 [sub_resource type="GDScript" id="GDScript_r8ta2"]
 resource_name = "shop_level_manager"
 script/source = "extends Node2D
@@ -343,12 +436,11 @@ font_size = 45
 script = SubResource("GDScript_12j5o")
 
 [node name="Cooking" type="Node2D" parent="." unique_id=1921250406]
-visible = false
 script = ExtResource("1_nngtn")
 starting_items = Array[ExtResource("2_wu01b")]([SubResource("Resource_j3u8a"), SubResource("Resource_3ies3"), SubResource("Resource_gw51p"), SubResource("Resource_isq8m"), SubResource("Resource_cu1qf"), SubResource("Resource_xy2fk"), SubResource("Resource_ctd54"), SubResource("Resource_xhd3b"), SubResource("Resource_xu6fm"), SubResource("Resource_535f6"), SubResource("Resource_50fbu"), SubResource("Resource_0fmhk"), SubResource("Resource_sysuh")])
 
-[node name="TextureRect" type="TextureRect" parent="Cooking" unique_id=327495453]
-self_modulate = Color(1, 1, 1, 0.5137255)
+[node name="KitchenBackground" type="TextureRect" parent="Cooking" unique_id=327495453]
+self_modulate = Color(0.53, 0.53, 0.53, 1)
 offset_right = 1280.0
 offset_bottom = 720.0
 texture = ExtResource("13_8gofh")
@@ -368,6 +460,7 @@ recipes = Array[ExtResource("8_3ies3")]([ExtResource("12_xy2fk")])
 [node name="StationScreens" type="Node" parent="Cooking" unique_id=38715876]
 
 [node name="CuttingBoardScreen" type="CanvasLayer" parent="Cooking/StationScreens" unique_id=542982928]
+layer = 10
 visible = false
 
 [node name="Background" type="TextureRect" parent="Cooking/StationScreens/CuttingBoardScreen" unique_id=325102861]
@@ -376,11 +469,11 @@ offset_bottom = 720.0
 texture = ExtResource("12_gunhw")
 
 [node name="CloseButton" type="Button" parent="Cooking/StationScreens/CuttingBoardScreen" unique_id=1084897727]
-offset_left = 1114.0
-offset_top = 27.0
-offset_right = 1243.0
-offset_bottom = 83.0
-text = "Закрыть"
+offset_left = 10.0
+offset_top = 580.0
+offset_right = 210.0
+offset_bottom = 640.0
+text = "Назад на кухню"
 
 [node name="CraftingStationPanel" type="PanelContainer" parent="Cooking/StationScreens/CuttingBoardScreen" unique_id=615265619]
 offset_left = 459.0
@@ -390,6 +483,7 @@ offset_bottom = 550.0
 script = ExtResource("12_8gofh")
 
 [node name="DryingRackScreen" type="CanvasLayer" parent="Cooking/StationScreens" unique_id=1353916595]
+layer = 10
 visible = false
 
 [node name="Background" type="TextureRect" parent="Cooking/StationScreens/DryingRackScreen" unique_id=1634146556]
@@ -399,11 +493,11 @@ texture = ExtResource("15_cmcjb")
 expand_mode = 1
 
 [node name="CloseButton" type="Button" parent="Cooking/StationScreens/DryingRackScreen" unique_id=283555684]
-offset_left = 1114.0
-offset_top = 27.0
-offset_right = 1243.0
-offset_bottom = 83.0
-text = "Закрыть"
+offset_left = 10.0
+offset_top = 580.0
+offset_right = 210.0
+offset_bottom = 640.0
+text = "Назад на кухню"
 
 [node name="CraftingStationPanel" type="PanelContainer" parent="Cooking/StationScreens/DryingRackScreen" unique_id=327106761]
 offset_left = 459.0
@@ -413,6 +507,7 @@ offset_bottom = 550.0
 script = ExtResource("12_8gofh")
 
 [node name="InventoryScreen" type="CanvasLayer" parent="Cooking/StationScreens" unique_id=1390272703]
+layer = 10
 visible = false
 
 [node name="Background" type="TextureRect" parent="Cooking/StationScreens/InventoryScreen" unique_id=2015142027]
@@ -421,18 +516,92 @@ offset_bottom = 720.0
 texture = ExtResource("14_5k0ak")
 
 [node name="CloseButton" type="Button" parent="Cooking/StationScreens/InventoryScreen" unique_id=377085737]
-offset_left = 1114.0
-offset_top = 27.0
-offset_right = 1243.0
-offset_bottom = 83.0
-text = "Закрыть"
+offset_left = 10.0
+offset_top = 580.0
+offset_right = 210.0
+offset_bottom = 640.0
+text = "Назад на кухню
+"
 
 [node name="InventoryPanel" type="VBoxContainer" parent="Cooking/StationScreens/InventoryScreen" unique_id=882370496]
-offset_left = 400.0
-offset_top = 164.0
-offset_right = 1201.0
-offset_bottom = 666.0
+offset_left = 240.0
+offset_top = 172.0
+offset_right = 1041.0
+offset_bottom = 674.0
 script = ExtResource("21_h6wmr")
+
+[node name="InventoryTutorial" type="Control" parent="Cooking/StationScreens/InventoryScreen" unique_id=1869873339]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_c1pbi")
+
+[node name="Panel2" type="Panel" parent="Cooking/StationScreens/InventoryScreen/InventoryTutorial" unique_id=1632027312]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 20.0
+offset_right = 790.0
+offset_bottom = 170.0
+
+[node name="Label" type="Label" parent="Cooking/StationScreens/InventoryScreen/InventoryTutorial/Panel2" unique_id=729843925]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Это ваш склад-инвентарь. Здесь можно хранить все ваши ингредиенты и блюда, приготовленные про запас. "
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel3" type="Panel" parent="Cooking/StationScreens/InventoryScreen/InventoryTutorial" unique_id=371725959]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 20.0
+offset_right = 1271.0
+offset_bottom = 170.0
+
+[node name="Label2" type="Label" parent="Cooking/StationScreens/InventoryScreen/InventoryTutorial/Panel3" unique_id=952632681]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Похоже, у вас имеется немного ингредиентов в запасе – возьмите те, что понадобятся для выполнения текущего заказа! Чтобы взять предмет, кликните на него, после чего кликните на слот, в который вы хотите поместить взятый предмет (например, в один из слотов руки)."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel" type="Panel" parent="Cooking/StationScreens/InventoryScreen/InventoryTutorial" unique_id=579519593]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 471.0
+offset_right = 224.0
+offset_bottom = 555.0
+
+[node name="Label2" type="Label" parent="Cooking/StationScreens/InventoryScreen/InventoryTutorial/Panel" unique_id=1975710769]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 12.0
+offset_right = 213.0
+offset_bottom = 77.0
+text = "Нажмите сюда для возвращения на кухню!"
+autowrap_mode = 3
+
+[node name="ColorRect" type="Panel" parent="Cooking/StationScreens/InventoryScreen/InventoryTutorial" unique_id=1457472260]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 571.0
+offset_right = 218.0
+offset_bottom = 649.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_svjb4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Cooking/StationScreens/InventoryScreen/InventoryTutorial/ColorRect" unique_id=1996576972]
+libraries/ = SubResource("AnimationLibrary_535f6")
+autoplay = &"blinking"
 
 [node name="Table" type="Sprite2D" parent="Cooking" unique_id=1459039315]
 visible = false
@@ -440,57 +609,181 @@ self_modulate = Color(0.21176471, 1, 1, 1)
 position = Vector2(1048, 205)
 texture = ExtResource("6_pnhnk")
 
-[node name="Label" type="Label" parent="Cooking" unique_id=1451190]
-offset_left = 223.00002
-offset_top = 184.0
-offset_right = 379.0
-offset_bottom = 207.0
-text = "Разделочная доска"
+[node name="ButtonsContainer" type="CenterContainer" parent="Cooking" unique_id=1724216414]
+custom_minimum_size = Vector2(1280, 720)
+offset_right = 1280.0
+offset_bottom = 720.0
 
-[node name="CuttingBoardButton" type="TextureButton" parent="Cooking" unique_id=886381397]
-offset_left = 177.0
-offset_top = 324.0
-offset_right = 287.0
-offset_bottom = 521.6615
-rotation = -1.4503686
+[node name="HBoxContainer" type="HBoxContainer" parent="Cooking/ButtonsContainer" unique_id=755337674]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="CuttingBoardButton" type="Button" parent="Cooking/ButtonsContainer/HBoxContainer" unique_id=348890310]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Cooking/ButtonsContainer/HBoxContainer/CuttingBoardButton" unique_id=1451190]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 213.0
+offset_right = 249.0
+offset_bottom = 238.0
+text = "Разделочная доска"
+horizontal_alignment = 1
+
+[node name="CuttingBoard" type="TextureButton" parent="Cooking/ButtonsContainer/HBoxContainer/CuttingBoardButton" unique_id=886381397]
+layout_mode = 0
+offset_left = 20.000002
+offset_top = 53.0
+offset_right = 130.0
+offset_bottom = 250.66148
+rotation = -0.7225663
+mouse_filter = 2
 texture_normal = ExtResource("6_pnhnk")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Label3" type="Label" parent="Cooking" unique_id=372704569]
-offset_left = 513.0
-offset_top = 188.0
-offset_right = 669.0
-offset_bottom = 211.0
+[node name="DryingRackButton" type="Button" parent="Cooking/ButtonsContainer/HBoxContainer" unique_id=755004646]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Cooking/ButtonsContainer/HBoxContainer/DryingRackButton" unique_id=372704569]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 212.0
+offset_right = 210.0
+offset_bottom = 237.0
 text = "Стойка для сушки"
 
-[node name="DryingRackButton" type="TextureButton" parent="Cooking" unique_id=199015201]
-offset_left = 506.0
-offset_top = 225.0
-offset_right = 663.0
-offset_bottom = 382.0
+[node name="DryingRack" type="TextureButton" parent="Cooking/ButtonsContainer/HBoxContainer/DryingRackButton" unique_id=199015201]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 17.0
+offset_right = 210.0
+offset_bottom = 174.0
+mouse_filter = 2
 texture_normal = ExtResource("19_556r4")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Label2" type="Label" parent="Cooking" unique_id=462243506]
-offset_left = 965.0
-offset_top = 184.0
-offset_right = 1121.0
-offset_bottom = 207.0
+[node name="InventoryButton" type="Button" parent="Cooking/ButtonsContainer/HBoxContainer" unique_id=1325694801]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="Cooking/ButtonsContainer/HBoxContainer/InventoryButton" unique_id=462243506]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 214.0
+offset_right = 201.0
+offset_bottom = 239.0
 text = "Инвентарь"
 horizontal_alignment = 1
 
-[node name="InventoryButton" type="TextureButton" parent="Cooking" unique_id=555991282]
-offset_left = 943.0
-offset_top = 220.0
-offset_right = 1139.0
-offset_bottom = 430.25458
+[node name="Inventory" type="TextureButton" parent="Cooking/ButtonsContainer/HBoxContainer/InventoryButton" unique_id=555991282]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 13.0
+offset_right = 217.0
+offset_bottom = 207.16367
+mouse_filter = 2
 texture_normal = ExtResource("14_pqd0y")
 ignore_texture_size = true
 stretch_mode = 0
 
+[node name="KitchenTutorial1" type="Control" parent="Cooking" unique_id=1012483724]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1295.0
+offset_bottom = 729.0
+mouse_filter = 2
+script = SubResource("GDScript_535f6")
+
+[node name="Panel" type="Panel" parent="Cooking/KitchenTutorial1" unique_id=569675687]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 538.0
+offset_right = 1065.0
+offset_bottom = 656.0
+
+[node name="Label" type="Label" parent="Cooking/KitchenTutorial1/Panel" unique_id=1887570465]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(16, 16)
+text = "Это ваша кухня. Здесь вы можете брать ингредиенты и готовить из них блюда. Давайте приготовим ваше первое блюдо! Для начала, зайдём в инвентарь за ингредиентами!"
+autowrap_mode = 3
+
+[node name="ColorRect" type="Panel" parent="Cooking/KitchenTutorial1" unique_id=1784152508]
+layout_mode = 0
+offset_left = 812.0
+offset_top = 220.0
+offset_right = 1090.0
+offset_bottom = 499.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_535f6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Cooking/KitchenTutorial1/ColorRect" unique_id=1257600681]
+libraries/ = SubResource("AnimationLibrary_535f6")
+autoplay = &"blinking"
+
+[node name="KitchenTutorial2" type="Control" parent="Cooking" unique_id=1059991295]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_50fbu")
+
+[node name="Panel" type="Panel" parent="Cooking/KitchenTutorial2" unique_id=1920539516]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 554.0
+offset_right = 814.0
+offset_bottom = 700.0
+
+[node name="Label" type="Label" parent="Cooking/KitchenTutorial2/Panel" unique_id=1891554557]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 11.0
+offset_right = 485.0
+offset_bottom = 137.0
+text = "Для приготовления блюд используются станции готовки.
+
+Давайте перейдём на нужную для приготовления текущего заказа станцию!"
+autowrap_mode = 3
+
+[node name="ColorRect" type="Panel" parent="Cooking/KitchenTutorial2" unique_id=1385991493]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 220.0
+offset_right = 468.0
+offset_bottom = 499.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_535f6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Cooking/KitchenTutorial2/ColorRect" unique_id=1051148798]
+libraries/ = SubResource("AnimationLibrary_535f6")
+autoplay = &"blinking"
+
+[node name="ColorRect2" type="Panel" parent="Cooking/KitchenTutorial2" unique_id=1782766769]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 220.0
+offset_right = 780.0
+offset_bottom = 499.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_535f6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Cooking/KitchenTutorial2/ColorRect2" unique_id=883554246]
+libraries/ = SubResource("AnimationLibrary_535f6")
+autoplay = &"blinking"
+
 [node name="Shop" type="Node2D" parent="." unique_id=1380277365]
+visible = false
 script = SubResource("GDScript_r8ta2")
 
 [node name="CustomerSprite" type="Sprite2D" parent="Shop" unique_id=1500810103]
@@ -515,7 +808,6 @@ offset_left = 989.0
 offset_top = 62.0
 offset_right = 1263.0
 offset_bottom = 234.0
-theme = ExtResource("28_556r4")
 
 [node name="QueueStatusLabel" type="Label" parent="Shop/OrderPanel" unique_id=366247987]
 visible = false
@@ -558,7 +850,6 @@ offset_left = 1140.0
 offset_top = 14.0
 offset_right = 1260.0
 offset_bottom = 52.0
-theme = ExtResource("28_556r4")
 
 [node name="MoneyLabel" type="Label" parent="Shop/MoneyPanel" unique_id=247021782]
 layout_mode = 1
@@ -639,6 +930,7 @@ offset_bottom = 492.0
 script = ExtResource("21_pqd0y")
 
 [node name="DialoguePanel" type="Panel" parent="Shop" unique_id=765506706]
+visible = false
 offset_left = 513.0
 offset_top = 521.0
 offset_right = 1269.0
@@ -653,16 +945,22 @@ offset_bottom = 175.0
 text = "Текст диалога"
 
 [node name="PersistentHUD" type="CanvasLayer" parent="." unique_id=428492696]
-layer = 10
+layer = 20
 
 [node name="ChangeLocation" type="Button" parent="PersistentHUD" unique_id=244457812]
 offset_left = 10.0
 offset_top = 652.0
-offset_right = 214.0
-offset_bottom = 710.0
-theme = ExtResource("28_556r4")
+offset_right = 210.0
+offset_bottom = 712.0
 text = "смена локации"
 script = SubResource("GDScript_nngtn")
+
+[node name="RecipeBook" type="Button" parent="PersistentHUD" unique_id=929119595]
+offset_left = 1071.0
+offset_top = 652.0
+offset_right = 1271.0
+offset_bottom = 712.0
+text = "Книга рецептов"
 
 [node name="HandPanel" type="VBoxContainer" parent="PersistentHUD" unique_id=1147569659]
 offset_left = 10.0
@@ -684,6 +982,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="StartNewDayButton" type="Button" parent="PersistentHUD" unique_id=1748946945]
+visible = false
 offset_left = 957.0
 offset_top = 14.0
 offset_right = 1133.0

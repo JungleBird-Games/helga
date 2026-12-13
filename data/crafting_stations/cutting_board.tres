@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CraftingStationDef" format=3 uid="uid://cnrqfhg7cv54a"]
+
+[ext_resource type="Script" uid="uid://rsrh6t8mgwh4" path="res://scripts/crafting/recipe_def.gd" id="1_5j8ed"]
+[ext_resource type="Script" uid="uid://cnat3lcbpoj2x" path="res://scripts/crafting/crafting_station_def.gd" id="2_ng4gp"]
+[ext_resource type="Resource" uid="uid://cx0fkmpi4s11j" path="res://data/recipes/cutting_board/fillet_herring.tres" id="2_wrtdo"]
+[ext_resource type="Resource" uid="uid://c5bwvfoej34n5" path="res://data/recipes/cutting_board/fillet_cod.tres" id="3_j2d5b"]
+
+[resource]
+script = ExtResource("2_ng4gp")
+id = &"cutting_board"
+display_name = "Разделочная доска"
+recipes = Array[ExtResource("1_5j8ed")]([ExtResource("2_wrtdo"), ExtResource("3_j2d5b")])

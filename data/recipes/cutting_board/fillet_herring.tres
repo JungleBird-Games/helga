@@ -10,4 +10,3 @@ script = ExtResource("2_ekfm0")
 id = &"fillet_herring"
 inputs = Array[ExtResource("1_eeer8")]([ExtResource("2_rgvd7")])
 output = ExtResource("3_ibh5f")
-metadata/_custom_type_script = "uid://c6bhfde80t5it"

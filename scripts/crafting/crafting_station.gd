@@ -3,9 +3,21 @@ extends Node
 
 signal crafted(recipe: RecipeDef, result: ItemDef)
 
+## save_id относится к экземпляру станции в мире, а не к общему ресурсу типа станции.
 @export var save_id: StringName = "station"
-@export_range(1, 12, 1) var input_slot_count: int = 3
-@export var recipes: Array[RecipeDef] = []
+@export var station_def: CraftingStationDef
+
+var display_name: String:
+	get:
+		return station_def.display_name if station_def != null else "Станция приготовления"
+
+var input_slot_count: int:
+	get:
+		return station_def.input_slot_count if station_def != null else 3
+
+var recipes: Array[RecipeDef]:
+	get:
+		return station_def.recipes if station_def != null else []
 
 var inputs: SlotContainer
 var output: SlotContainer
@@ -14,6 +26,10 @@ var _internal_output_change: bool = false
 var _consuming_inputs: bool = false
 
 func _ready() -> void:
+	if station_def == null:
+		push_error("CraftingStation '%s': не назначен CraftingStationDef." % name)
+		return
+
 	inputs = SlotContainer.new()
 	inputs.name = "Inputs"
 	add_child(inputs)

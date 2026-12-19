@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3 uid="uid://6ncbpob7of3d"]
+
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_vgies"]
+[ext_resource type="Script" uid="uid://rsrh6t8mgwh4" path="res://scripts/crafting/recipe_def.gd" id="2_2y6ee"]
+[ext_resource type="Resource" uid="uid://cg0hjb0w85cnd" path="res://data/items/molluscs/squid/squid_fillet.tres" id="2_tjqxd"]
+[ext_resource type="Resource" uid="uid://ccrgyfif18oxa" path="res://data/items/salt.tres" id="3_j1thc"]
+[ext_resource type="Resource" uid="uid://dvofdy6u5pk4y" path="res://data/items/molluscs/squid/squid_dried.tres" id="4_26vax"]
+
+[resource]
+script = ExtResource("2_2y6ee")
+id = &"dry_squid"
+display_name = "Засушивание кальмара"
+inputs = Array[ExtResource("1_vgies")]([ExtResource("2_tjqxd"), ExtResource("3_j1thc")])
+output = ExtResource("4_26vax")
+metadata/_custom_type_script = "uid://rsrh6t8mgwh4"

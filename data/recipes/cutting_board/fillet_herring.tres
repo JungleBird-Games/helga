@@ -8,5 +8,6 @@
 [resource]
 script = ExtResource("2_ekfm0")
 id = &"fillet_herring"
+display_name = "Нарезка сельди"
 inputs = Array[ExtResource("1_eeer8")]([ExtResource("2_rgvd7")])
 output = ExtResource("3_ibh5f")

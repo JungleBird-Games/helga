@@ -9,6 +9,6 @@
 [resource]
 script = ExtResource("2_kpudc")
 id = &"dry_herring"
+display_name = "Высушивание сельди"
 inputs = Array[ExtResource("1_rwwoo")]([ExtResource("2_go40c"), ExtResource("3_32vju")])
 output = ExtResource("3_sysuh")
-metadata/_custom_type_script = "uid://c6bhfde80t5it"

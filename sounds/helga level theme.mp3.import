@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dh5p0msqocwi4"
+path="res://.godot/imported/helga level theme.mp3-fea9687d43dc33972a1bb743f0c20e76.mp3str"
+
+[deps]
+
+source_file="res://sounds/helga level theme.mp3"
+dest_files=["res://.godot/imported/helga level theme.mp3-fea9687d43dc33972a1bb743f0c20e76.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=58.0
+beat_count=0
+bar_beats=4

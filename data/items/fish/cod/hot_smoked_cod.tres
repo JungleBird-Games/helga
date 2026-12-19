@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cfd518ml1btin"]
+
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_4wxqf"]
+[ext_resource type="Texture2D" uid="uid://dpf8ucm6hhv1m" path="res://sprites/fish/cod/hot_smoked_cod.png" id="1_6vbf0"]
+
+[resource]
+script = ExtResource("1_4wxqf")
+id = &"hot_smoked_cod"
+display_name = "Копчёная треска"
+icon = ExtResource("1_6vbf0")
+sell_price = 30
+metadata/_custom_type_script = "uid://kx8jcr7n0tpe"

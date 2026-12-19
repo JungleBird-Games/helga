@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dvofdy6u5pk4y"]
+
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_1kep0"]
+[ext_resource type="Texture2D" uid="uid://dea4ytsl3oftp" path="res://sprites/fish/squid/squid_dried.png" id="1_l2m1k"]
+
+[resource]
+script = ExtResource("1_1kep0")
+id = &"squid_dried"
+display_name = "Сушёный кальмар"
+icon = ExtResource("1_l2m1k")
+sell_price = 30
+metadata/_custom_type_script = "uid://kx8jcr7n0tpe"

@@ -4,9 +4,10 @@
 [ext_resource type="Script" uid="uid://cnat3lcbpoj2x" path="res://scripts/crafting/crafting_station_def.gd" id="2_ng4gp"]
 [ext_resource type="Resource" uid="uid://cx0fkmpi4s11j" path="res://data/recipes/cutting_board/fillet_herring.tres" id="2_wrtdo"]
 [ext_resource type="Resource" uid="uid://c5bwvfoej34n5" path="res://data/recipes/cutting_board/fillet_cod.tres" id="3_j2d5b"]
+[ext_resource type="Resource" uid="uid://c08ralurprloa" path="res://data/recipes/cutting_board/fillet_squid.tres" id="4_j2d5b"]
 
 [resource]
 script = ExtResource("2_ng4gp")
 id = &"cutting_board"
 display_name = "Разделочная доска"
-recipes = Array[ExtResource("1_5j8ed")]([ExtResource("2_wrtdo"), ExtResource("3_j2d5b")])
+recipes = Array[ExtResource("1_5j8ed")]([ExtResource("2_wrtdo"), ExtResource("3_j2d5b"), ExtResource("4_j2d5b")])

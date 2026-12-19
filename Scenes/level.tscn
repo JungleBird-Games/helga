@@ -2,42 +2,45 @@
 
 [ext_resource type="Script" uid="uid://q0fq81b56vb6" path="res://scripts/cooking.gd" id="1_nngtn"]
 [ext_resource type="Script" uid="uid://c4r7friuhv3n1" path="res://scripts/items/starting_item_def.gd" id="2_wu01b"]
-[ext_resource type="Resource" uid="uid://cp0sbg38c50r1" path="res://data/items/fish/raw_cod.tres" id="3_3ies3"]
+[ext_resource type="Resource" uid="uid://cp0sbg38c50r1" path="res://data/items/fish/cod/raw_cod.tres" id="3_3ies3"]
 [ext_resource type="Resource" uid="uid://bjp7mdhihsek5" path="res://data/items/fish/raw_herring.tres" id="4_xy2fk"]
 [ext_resource type="Resource" uid="uid://mprb0wivcnpe" path="res://data/items/fish/raw_eel.tres" id="5_v3why"]
-[ext_resource type="Resource" uid="uid://uukru6qcyalv" path="res://data/items/fish/raw_coalfish.tres" id="6_7agi7"]
+[ext_resource type="Resource" uid="uid://uukru6qcyalv" path="res://data/items/fish/coalfish/coalfish_raw.tres" id="6_7agi7"]
 [ext_resource type="Resource" uid="uid://8u76cao7yrsq" path="res://data/items/fish/raw_flounder.tres" id="6_asl66"]
 [ext_resource type="Texture2D" uid="uid://cg4uwi88lphr4" path="res://sprites/kitchen_board.png" id="6_pnhnk"]
 [ext_resource type="Resource" uid="uid://dobrt6viiag6x" path="res://data/items/fish/raw_halibut.tres" id="7_2jdvr"]
-[ext_resource type="Script" uid="uid://rsrh6t8mgwh4" path="res://scripts/crafting/recipe_def.gd" id="8_3ies3"]
 [ext_resource type="Resource" uid="uid://b3n65p8fwr02w" path="res://data/items/fish/raw_mackerel.tres" id="9_q4oe8"]
-[ext_resource type="Resource" uid="uid://b32l1f0mq8ase" path="res://data/recipes/boil_potato.tres" id="9_xy2fk"]
 [ext_resource type="Resource" uid="uid://cg5w4i8ggaj46" path="res://data/items/fish/raw_perch.tres" id="10_svjb4"]
-[ext_resource type="Resource" uid="uid://c5bwvfoej34n5" path="res://data/recipes/cutting_board/fillet_cod.tres" id="10_wu01b"]
-[ext_resource type="Resource" uid="uid://cx0fkmpi4s11j" path="res://data/recipes/cutting_board/fillet_herring.tres" id="11_3ies3"]
 [ext_resource type="Script" uid="uid://crs33x1rrcwmg" path="res://scripts/crafting/crafting_station.gd" id="11_82cfe"]
 [ext_resource type="Resource" uid="uid://c6t5eqom0jdoe" path="res://data/items/fish/raw_salmon.tres" id="11_c1pbi"]
 [ext_resource type="Script" uid="uid://rvfgt8yf53lk" path="res://scripts/ui/crafting_station_panel.gd" id="12_8gofh"]
 [ext_resource type="Texture2D" uid="uid://dfbmeapnpw0tr" path="res://sprites/crafting_stations/cutting_board.jpg" id="12_gunhw"]
 [ext_resource type="Resource" uid="uid://dgoorv7rifndi" path="res://data/items/molluscs/raw_mussel.tres" id="12_q4oe8"]
-[ext_resource type="Resource" uid="uid://dusiml1clhmcm" path="res://data/recipes/drying_rack/dry_herring.tres" id="12_xy2fk"]
 [ext_resource type="Texture2D" uid="uid://puc2e0ehytm1" path="res://sprites/crafting_stations/kitchen.jpg" id="13_8gofh"]
 [ext_resource type="Resource" uid="uid://bniiujstld1h7" path="res://data/items/molluscs/raw_scallop.tres" id="13_svjb4"]
 [ext_resource type="Texture2D" uid="uid://dpf4qprhypvtg" path="res://sprites/crafting_stations/fridge.jpg" id="14_5k0ak"]
-[ext_resource type="Resource" uid="uid://b014mhoetgxlk" path="res://data/items/molluscs/raw_squid.tres" id="14_c1pbi"]
+[ext_resource type="Resource" uid="uid://b014mhoetgxlk" path="res://data/items/molluscs/squid/raw_squid.tres" id="14_c1pbi"]
 [ext_resource type="Texture2D" uid="uid://bbqwdogxhlmhs" path="res://sprites/fridge.png" id="14_pqd0y"]
 [ext_resource type="Texture2D" uid="uid://c0t7vx54ofmns" path="res://sprites/crafting_stations/drying_rack.png" id="15_cmcjb"]
 [ext_resource type="Resource" uid="uid://ccrgyfif18oxa" path="res://data/items/salt.tres" id="15_svjb4"]
 [ext_resource type="Texture2D" uid="uid://b5gwbit3frbuy" path="res://sprites/customers/old/teimo.png" id="16_5k0ak"]
+[ext_resource type="Resource" uid="uid://cnrqfhg7cv54a" path="res://data/crafting_stations/cutting_board.tres" id="18_2jdvr"]
 [ext_resource type="Texture2D" uid="uid://dbw4idh7lx7i5" path="res://sprites/drying_rack.png" id="19_556r4"]
+[ext_resource type="Resource" uid="uid://ckki4wjq825np" path="res://data/crafting_stations/drying_rack.tres" id="19_q4oe8"]
 [ext_resource type="Script" uid="uid://b0pn42tkpejw" path="res://scripts/customers/customer_queue.gd" id="21_5k0ak"]
 [ext_resource type="Script" uid="uid://cymagxi3teupn" path="res://scripts/ui/slot_container_panel.gd" id="21_h6wmr"]
 [ext_resource type="Script" uid="uid://dhscft7br4oyc" path="res://scripts/ui/customer_drop_target.gd" id="21_pqd0y"]
 [ext_resource type="Texture2D" uid="uid://bx14msunrsq4p" path="res://sprites/concept art helga copy_001.png" id="22_cmcjb"]
+[ext_resource type="Texture2D" uid="uid://b21rvsa74ebcg" path="res://sprites/crafting_stations/smoker_bg.png" id="23_535f6"]
 [ext_resource type="Texture2D" uid="uid://dgybgfvu62ppx" path="res://sprites/concept art helga copy_002.png" id="23_556r4"]
 [ext_resource type="Script" uid="uid://c68gvykb3syvm" path="res://scripts/customers/customer_level_def.gd" id="25_cmcjb"]
 [ext_resource type="Resource" uid="uid://caygww4k00kg7" path="res://data/levels/level_1.tres" id="26_556r4"]
 [ext_resource type="Theme" uid="uid://cbof11csbl1wx" path="res://helga_ui_theme.tres" id="28_556r4"]
+[ext_resource type="Script" uid="uid://cwvdchx5ml4tn" path="res://scripts/ui/recipe_book_panel.gd" id="34_v3why"]
+[ext_resource type="Shader" uid="uid://ciehhdq82msb5" path="res://shaders/vibrancy_background.gdshader" id="36_c1pbi"]
+[ext_resource type="Texture2D" uid="uid://c8c6oqfrpu0ea" path="res://sprites/book.png" id="36_svjb4"]
+[ext_resource type="Script" uid="uid://cnat3lcbpoj2x" path="res://scripts/crafting/crafting_station_def.gd" id="37_q4oe8"]
+[ext_resource type="AudioStream" uid="uid://dh5p0msqocwi4" path="res://sounds/helga level theme.mp3" id="41_50fbu"]
 
 [sub_resource type="GDScript" id="GDScript_12j5o"]
 resource_name = "level"
@@ -53,9 +56,9 @@ var current_location: Node2D
 
 func _ready() -> void:
 	# Задаём стартовую локацию
-	current_location = kitchen
-	kitchen.show()
-	shop.hide()
+	current_location = shop
+	kitchen.hide()
+	shop.show()
 
 	# Настраиваем руку
 	hand_panel.configure(
@@ -80,10 +83,10 @@ func switch_location() -> void:
 
 # Получение текста кнопки переключения локации в зависимости от текущего состояния
 func get_switch_button_text() -> String:
-	if current_location == kitchen:
-		return \"В магазин\"
-	else:
+	if current_location == shop:
 		return \"На кухню\"
+	else:
+		return \"За прилавок\"
 "
 
 [sub_resource type="Resource" id="Resource_j3u8a"]
@@ -160,6 +163,17 @@ script = ExtResource("2_wu01b")
 item = ExtResource("15_svjb4")
 amount = 10
 metadata/_custom_type_script = "uid://c4r7friuhv3n1"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_535f6"]
+shader = ExtResource("36_c1pbi")
+shader_parameter/blur_lod = 3.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0fmhk"]
+bg_color = Color(0, 0, 0, 0.39607844)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="GDScript" id="GDScript_c1pbi"]
 resource_name = "inventory_tutorial"
@@ -245,12 +259,12 @@ script/source = "extends Control
 func _ready() -> void:
 	$\"../ButtonsContainer/HBoxContainer/CuttingBoardButton\".pressed.connect(
 		func():
-			queue_free()
+			if visible: queue_free()
 	)
 	
 	$\"../ButtonsContainer/HBoxContainer/DryingRackButton\".pressed.connect(
 		func():
-			queue_free()
+			if visible: queue_free()
 	)
 "
 
@@ -277,7 +291,8 @@ func _ready() -> void:
 	customer_target.configure(null)
 
 	_create_customer_queue()
-	customer_queue.start_day(0)
+	#customer_queue.start_day(0)
+	_finish_day()
 
 	if not Game.money_changed.is_connected(_update_money):
 		Game.money_changed.connect(_update_money)
@@ -323,6 +338,7 @@ func _on_customer_finished(customer: Customer, correct: bool) -> void:
 func _on_day_finished(day_number: int) -> void:
 	customer_status_label.text = \"День %d завершён — все клиенты обслужены\" % day_number
 	customer_target.configure(null)
+	start_new_day_button.show()
 
 
 # Обновление отображаемой информации о деньгах
@@ -336,6 +352,7 @@ func _finish_day():
 	#var path = \"res://Scenes/day_stats.tscn\"
 	#get_tree().change_scene_to_file(path)
 	customer_queue.start_day_number(customer_queue.current_day_number + 1)
+	start_new_day_button.hide()
 	
 "
 
@@ -405,6 +422,90 @@ _data = {
 &"fade_out": SubResource("Animation_k6pkm")
 }
 
+[sub_resource type="GDScript" id="GDScript_uhfbm"]
+resource_name = "dialogue"
+script/source = "extends Control
+
+@onready var dialogue_text: Label = $DialogueText
+@onready var next_button: Button = $NextButton
+
+var dialogue_lines: Array[String] = []
+var current_line: int = 0
+
+
+func _ready() -> void:
+	next_button.pressed.connect(_on_next_pressed)
+
+
+func show_dialogue(lines: Array[String]) -> void:
+	if lines.is_empty():
+		#queue_free()
+		hide()
+		return
+
+	dialogue_lines = lines
+	current_line = 0
+
+	dialogue_text.text = dialogue_lines[current_line]
+	show()
+
+
+func _on_next_pressed() -> void:
+	current_line += 1
+
+	if current_line >= dialogue_lines.size():
+		#queue_free()
+		hide()
+		return
+
+	dialogue_text.text = dialogue_lines[current_line]
+"
+
+[sub_resource type="GDScript" id="GDScript_iafhg"]
+resource_name = "shop_tutorial_1"
+script/source = "extends Control
+
+
+func _ready() -> void:
+	$\"../../PersistentHUD/ChangeLocation\".pressed.connect(
+		func():
+			#$\"../ShopTutorial2\".show()
+			queue_free()
+	)
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50fbu"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="GDScript" id="GDScript_cr74b"]
+resource_name = "shop_tutorial_2"
+script/source = "extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_nngtn"]
+font_size = 45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_svjb4"]
+shader = ExtResource("36_c1pbi")
+shader_parameter/blur_lod = 2.06800009823
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rh44"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [sub_resource type="GDScript" id="GDScript_nngtn"]
 resource_name = "change_location"
 script/source = "extends Button
@@ -429,13 +530,24 @@ func _refresh_text() -> void:
 	text = level.get_switch_button_text()
 "
 
-[sub_resource type="LabelSettings" id="LabelSettings_nngtn"]
-font_size = 45
+[sub_resource type="GDScript" id="GDScript_0fmhk"]
+resource_name = "toggle_recipe_book"
+script/source = "extends Button
+
+
+func _ready() -> void:
+	pressed.connect(
+		func(): 
+			$\"../RecipeBook\".visible = !$\"../RecipeBook\".visible
+			text = \"Закрыть книгу\\nрецептов\" if $\"../RecipeBook\".visible else \"Открыть книгу\\nрецептов\"
+	)
+"
 
 [node name="Level" type="Node2D" unique_id=1061253637]
 script = SubResource("GDScript_12j5o")
 
 [node name="Cooking" type="Node2D" parent="." unique_id=1921250406]
+visible = false
 script = ExtResource("1_nngtn")
 starting_items = Array[ExtResource("2_wu01b")]([SubResource("Resource_j3u8a"), SubResource("Resource_3ies3"), SubResource("Resource_gw51p"), SubResource("Resource_isq8m"), SubResource("Resource_cu1qf"), SubResource("Resource_xy2fk"), SubResource("Resource_ctd54"), SubResource("Resource_xhd3b"), SubResource("Resource_xu6fm"), SubResource("Resource_535f6"), SubResource("Resource_50fbu"), SubResource("Resource_0fmhk"), SubResource("Resource_sysuh")])
 
@@ -450,12 +562,12 @@ texture = ExtResource("13_8gofh")
 [node name="CuttingBoard" type="Node" parent="Cooking/Stations" unique_id=2101592655]
 script = ExtResource("11_82cfe")
 save_id = &"cutting_board"
-recipes = Array[ExtResource("8_3ies3")]([ExtResource("9_xy2fk"), ExtResource("10_wu01b"), ExtResource("11_3ies3")])
+station_def = ExtResource("18_2jdvr")
 
 [node name="DryingRack" type="Node" parent="Cooking/Stations" unique_id=344786500]
 script = ExtResource("11_82cfe")
 save_id = &"drying_rack"
-recipes = Array[ExtResource("8_3ies3")]([ExtResource("12_xy2fk")])
+station_def = ExtResource("19_q4oe8")
 
 [node name="StationScreens" type="Node" parent="Cooking" unique_id=38715876]
 
@@ -500,6 +612,32 @@ offset_bottom = 640.0
 text = "Назад на кухню"
 
 [node name="CraftingStationPanel" type="PanelContainer" parent="Cooking/StationScreens/DryingRackScreen" unique_id=327106761]
+material = SubResource("ShaderMaterial_535f6")
+offset_left = 501.0
+offset_top = 225.0
+offset_right = 812.0
+offset_bottom = 530.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0fmhk")
+script = ExtResource("12_8gofh")
+
+[node name="SmokerScreen" type="CanvasLayer" parent="Cooking/StationScreens" unique_id=1067487962]
+layer = 10
+visible = false
+
+[node name="Background" type="TextureRect" parent="Cooking/StationScreens/SmokerScreen" unique_id=729374004]
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("23_535f6")
+expand_mode = 1
+
+[node name="CloseButton" type="Button" parent="Cooking/StationScreens/SmokerScreen" unique_id=1679895255]
+offset_left = 10.0
+offset_top = 580.0
+offset_right = 210.0
+offset_bottom = 640.0
+text = "Назад на кухню"
+
+[node name="CraftingStationPanel" type="PanelContainer" parent="Cooking/StationScreens/SmokerScreen" unique_id=1397819785]
 offset_left = 459.0
 offset_top = 192.0
 offset_right = 978.0
@@ -783,7 +921,6 @@ libraries/ = SubResource("AnimationLibrary_535f6")
 autoplay = &"blinking"
 
 [node name="Shop" type="Node2D" parent="." unique_id=1380277365]
-visible = false
 script = SubResource("GDScript_r8ta2")
 
 [node name="CustomerSprite" type="Sprite2D" parent="Shop" unique_id=1500810103]
@@ -930,13 +1067,13 @@ offset_bottom = 492.0
 script = ExtResource("21_pqd0y")
 
 [node name="DialoguePanel" type="Panel" parent="Shop" unique_id=765506706]
-visible = false
-offset_left = 513.0
+offset_left = 272.0
 offset_top = 521.0
-offset_right = 1269.0
+offset_right = 1002.0
 offset_bottom = 710.0
+script = SubResource("GDScript_uhfbm")
 
-[node name="Text" type="Label" parent="Shop/DialoguePanel" unique_id=264302417]
+[node name="DialogueText" type="Label" parent="Shop/DialoguePanel" unique_id=264302417]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
@@ -944,23 +1081,246 @@ offset_right = 739.0
 offset_bottom = 175.0
 text = "Текст диалога"
 
+[node name="NextButton" type="Button" parent="Shop/DialoguePanel" unique_id=1470142506]
+layout_mode = 0
+offset_left = 549.0
+offset_top = 142.0
+offset_right = 720.0
+offset_bottom = 182.0
+text = "Далее"
+
+[node name="ShopTutorial1" type="Control" parent="Shop" unique_id=1468502553]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1295.0
+offset_bottom = 729.0
+mouse_filter = 2
+script = SubResource("GDScript_iafhg")
+
+[node name="Panel" type="Panel" parent="Shop/ShopTutorial1" unique_id=1391086395]
+layout_mode = 0
+offset_left = 591.0
+offset_top = 10.0
+offset_right = 945.0
+offset_bottom = 95.0
+
+[node name="Label" type="Label" parent="Shop/ShopTutorial1/Panel" unique_id=893547596]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(16, 16)
+theme_override_colors/font_color = Color(0.9944219, 0.88444227, 0.44774032, 1)
+text = "Это ваш магазин. Здесь вы можете общаться с клиентами и обслуживать их."
+autowrap_mode = 3
+
+[node name="Panel4" type="Panel" parent="Shop/ShopTutorial1" unique_id=705192504]
+layout_mode = 0
+offset_left = 888.0
+offset_top = 253.0
+offset_right = 1265.0
+offset_bottom = 363.0
+
+[node name="Label" type="Label" parent="Shop/ShopTutorial1/Panel4" unique_id=1496558715]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(16, 16)
+text = "Здесь отображается заказ клиента и общая информация о текущей игре. Рекомендуем запомнить текущий заказ."
+autowrap_mode = 3
+
+[node name="Panel2" type="Panel" parent="Shop/ShopTutorial1" unique_id=1063408963]
+layout_mode = 0
+offset_left = 1063.0
+offset_top = 452.0
+offset_right = 1276.0
+offset_bottom = 638.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Shop/ShopTutorial1/Panel2" unique_id=1465327259]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="Shop/ShopTutorial1/Panel2/MarginContainer" unique_id=945310153]
+layout_mode = 2
+offset_transform_position = Vector2(16, 16)
+text = "Нажав сюда, вы можете открыть книгу рецептов и узнать, как и из чего готовится то или иное блюдо."
+autowrap_mode = 3
+
+[node name="Panel3" type="Panel" parent="Shop/ShopTutorial1" unique_id=747354529]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 448.0
+offset_right = 216.0
+offset_bottom = 634.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Shop/ShopTutorial1/Panel3" unique_id=1947291645]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="Shop/ShopTutorial1/Panel3/MarginContainer" unique_id=942714698]
+layout_mode = 2
+offset_transform_position = Vector2(16, 16)
+text = "Нажав сюда, вы можете перейти на кухню для приготовления заказанного клиентом блюда."
+autowrap_mode = 3
+
+[node name="Panel5" type="Panel" parent="Shop/ShopTutorial1" unique_id=484183082]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 141.0
+offset_right = 380.0
+offset_bottom = 249.0
+
+[node name="Label" type="Label" parent="Shop/ShopTutorial1/Panel5" unique_id=1698501240]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(16, 16)
+text = "Это ваша рука. Сюда вы можете поместить ингредиенты или блюда, с которыми вы работаете в конкретный момент."
+autowrap_mode = 3
+
+[node name="ColorRect" type="Panel" parent="Shop/ShopTutorial1" unique_id=658474640]
+layout_mode = 0
+offset_left = 977.0
+offset_top = 5.0
+offset_right = 1272.0
+offset_bottom = 243.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_50fbu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Shop/ShopTutorial1/ColorRect" unique_id=29499902]
+libraries/ = SubResource("AnimationLibrary_535f6")
+autoplay = &"blinking"
+
+[node name="ColorRect4" type="Panel" parent="Shop/ShopTutorial1" unique_id=1778520454]
+layout_mode = 0
+offset_right = 497.0
+offset_bottom = 136.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_50fbu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Shop/ShopTutorial1/ColorRect4" unique_id=370563939]
+libraries/ = SubResource("AnimationLibrary_535f6")
+autoplay = &"blinking"
+
+[node name="ColorRect2" type="Panel" parent="Shop/ShopTutorial1" unique_id=1047183161]
+layout_mode = 0
+offset_left = 1062.0
+offset_top = 644.0
+offset_right = 1279.0
+offset_bottom = 719.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_50fbu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Shop/ShopTutorial1/ColorRect2" unique_id=2023943340]
+libraries/ = SubResource("AnimationLibrary_535f6")
+autoplay = &"blinking"
+
+[node name="ColorRect3" type="Panel" parent="Shop/ShopTutorial1" unique_id=1410020113]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 644.0
+offset_right = 218.0
+offset_bottom = 719.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_50fbu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Shop/ShopTutorial1/ColorRect3" unique_id=882189969]
+libraries/ = SubResource("AnimationLibrary_535f6")
+autoplay = &"blinking"
+
+[node name="ShopTutorial2" type="Control" parent="Shop" unique_id=649362630]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1295.0
+offset_bottom = 729.0
+mouse_filter = 2
+script = SubResource("GDScript_cr74b")
+
+[node name="Panel" type="Panel" parent="Shop/ShopTutorial2" unique_id=685729569]
+layout_mode = 0
+offset_left = 405.0
+offset_top = 599.0
+offset_right = 850.0
+offset_bottom = 705.0
+
+[node name="Label" type="Label" parent="Shop/ShopTutorial2/Panel" unique_id=994860571]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(16, 16)
+text = "Отлично! Теперь перетащите приготовленное блюдо прямо на клиента и кликните, чтобы отдать блюдо посетителю!"
+autowrap_mode = 3
+
+[node name="ColorRect4" type="Panel" parent="Shop/ShopTutorial2" unique_id=1034750889]
+visible = false
+layout_mode = 0
+offset_right = 497.0
+offset_bottom = 136.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_50fbu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Shop/ShopTutorial2/ColorRect4" unique_id=1923374843]
+libraries/ = SubResource("AnimationLibrary_535f6")
+autoplay = &"blinking"
+
+[node name="ColorRect3" type="Panel" parent="Shop/ShopTutorial2" unique_id=1465022928]
+layout_mode = 0
+offset_left = 389.0
+offset_top = 112.0
+offset_right = 859.0
+offset_bottom = 584.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_50fbu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Shop/ShopTutorial2/ColorRect3" unique_id=1933236152]
+libraries/ = SubResource("AnimationLibrary_535f6")
+autoplay = &"blinking"
+
 [node name="PersistentHUD" type="CanvasLayer" parent="." unique_id=428492696]
 layer = 20
 
-[node name="ChangeLocation" type="Button" parent="PersistentHUD" unique_id=244457812]
-offset_left = 10.0
-offset_top = 652.0
-offset_right = 210.0
-offset_bottom = 712.0
-text = "смена локации"
-script = SubResource("GDScript_nngtn")
-
-[node name="RecipeBook" type="Button" parent="PersistentHUD" unique_id=929119595]
-offset_left = 1071.0
-offset_top = 652.0
-offset_right = 1271.0
-offset_bottom = 712.0
-text = "Книга рецептов"
+[node name="TimeLabel" type="Label" parent="PersistentHUD" unique_id=1493317325]
+visible = false
+offset_left = 624.0
+offset_top = 8.0
+offset_right = 846.0
+offset_bottom = 77.0
+text = "12:00 AM"
+label_settings = SubResource("LabelSettings_nngtn")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="HandPanel" type="VBoxContainer" parent="PersistentHUD" unique_id=1147569659]
 offset_left = 10.0
@@ -970,24 +1330,57 @@ offset_bottom = 50.0
 theme = ExtResource("28_556r4")
 script = ExtResource("21_h6wmr")
 
-[node name="TimeLabel" type="Label" parent="PersistentHUD" unique_id=1493317325]
-visible = false
-offset_left = 624.0
-offset_top = 8.0
-offset_right = 822.0
-offset_bottom = 71.0
-text = "12:00 AM"
-label_settings = SubResource("LabelSettings_nngtn")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="StartNewDayButton" type="Button" parent="PersistentHUD" unique_id=1748946945]
-visible = false
 offset_left = 957.0
 offset_top = 14.0
 offset_right = 1133.0
 offset_bottom = 52.0
 text = "Начать новый день"
+
+[node name="RecipeBook" type="ColorRect" parent="PersistentHUD" unique_id=748148389]
+visible = false
+material = SubResource("ShaderMaterial_svjb4")
+offset_right = 1292.0
+offset_bottom = 729.0
+color = Color(0, 0, 0, 0.7058824)
+
+[node name="BookTexture" type="TextureRect" parent="PersistentHUD/RecipeBook" unique_id=107491644]
+layout_mode = 0
+offset_left = 215.0
+offset_top = 36.0
+offset_right = 1072.25
+offset_bottom = 671.0
+texture = ExtResource("36_svjb4")
+expand_mode = 1
+
+[node name="RecipeBookPanel" type="PanelContainer" parent="PersistentHUD/RecipeBook/BookTexture" unique_id=596028880]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 26.0
+offset_right = 817.0
+offset_bottom = 614.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8rh44")
+script = ExtResource("34_v3why")
+stations = Array[ExtResource("37_q4oe8")]([ExtResource("18_2jdvr"), ExtResource("19_q4oe8")])
+item_icon_size = 64
+
+[node name="ChangeLocation" type="Button" parent="PersistentHUD" unique_id=244457812]
+offset_left = 10.0
+offset_top = 652.0
+offset_right = 210.0
+offset_bottom = 712.0
+text = "смена локации"
+script = SubResource("GDScript_nngtn")
+
+[node name="OpenRecipeBook" type="Button" parent="PersistentHUD" unique_id=929119595]
+offset_left = 1071.0
+offset_top = 652.0
+offset_right = 1271.0
+offset_bottom = 712.0
+text = "Открыть книгу
+рецептов"
+autowrap_mode = 2
+script = SubResource("GDScript_0fmhk")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=476514368]
 visible = false
@@ -1009,3 +1402,7 @@ offset_left = 13.0
 offset_top = 9.0
 offset_right = 185.0
 offset_bottom = 182.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=134766450]
+stream = ExtResource("41_50fbu")
+autoplay = true

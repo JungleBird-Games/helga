@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://uukru6qcyalv"]
+
+[ext_resource type="Texture2D" uid="uid://bdci0yc3kdxv8" path="res://sprites/fish/coalfish/Coalfish.png" id="1_0p3o0"]
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="2_gt6s8"]
+
+[resource]
+script = ExtResource("2_gt6s8")
+id = &"coalfish_raw"
+display_name = "Сырая сайда"
+icon = ExtResource("1_0p3o0")
+sell_price = 10
+metadata/_custom_type_script = "uid://kx8jcr7n0tpe"

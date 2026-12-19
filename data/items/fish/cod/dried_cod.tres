@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b1mqtuxcw0nxa"]
+
+[ext_resource type="Texture2D" uid="uid://bebphb05x4hwv" path="res://sprites/fish/cod/dried_cod.png" id="1_kwuka"]
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="2_a1jfx"]
+
+[resource]
+script = ExtResource("2_a1jfx")
+id = &"dried_cod"
+display_name = "Сушёная треска"
+icon = ExtResource("1_kwuka")
+sell_price = 20
+metadata/_custom_type_script = "uid://kx8jcr7n0tpe"

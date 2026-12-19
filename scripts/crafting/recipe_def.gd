@@ -3,6 +3,7 @@ extends Resource
 
 ## Точное совпадение набора предметов. Порядок входных слотов не важен.
 @export var id: StringName
+@export var display_name: String = "Новый рецепт"
 @export var inputs: Array[ItemDef] = []
 @export var output: ItemDef
 

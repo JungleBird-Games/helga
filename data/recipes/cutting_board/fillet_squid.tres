@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3 uid="uid://c08ralurprloa"]
+
+[ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_40g1e"]
+[ext_resource type="Resource" uid="uid://b014mhoetgxlk" path="res://data/items/molluscs/squid/raw_squid.tres" id="2_02gsp"]
+[ext_resource type="Script" uid="uid://rsrh6t8mgwh4" path="res://scripts/crafting/recipe_def.gd" id="2_25mvm"]
+[ext_resource type="Resource" uid="uid://cg0hjb0w85cnd" path="res://data/items/molluscs/squid/squid_fillet.tres" id="3_70gsu"]
+
+[resource]
+script = ExtResource("2_25mvm")
+id = &"fillet_squid"
+display_name = "Нарезка кальмара"
+inputs = Array[ExtResource("1_40g1e")]([ExtResource("2_02gsp")])
+output = ExtResource("3_70gsu")
+metadata/_custom_type_script = "uid://rsrh6t8mgwh4"

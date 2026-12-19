@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://kx8jcr7n0tpe" path="res://scripts/items/item_def.gd" id="1_r51ni"]
 [ext_resource type="Script" uid="uid://inoj1i0sd4eb" path="res://scripts/customers/order_def.gd" id="2_51cpa"]
-[ext_resource type="Resource" uid="uid://cp0sbg38c50r1" path="res://data/items/fish/raw_cod.tres" id="2_oqqig"]
-[ext_resource type="Resource" uid="uid://dms1ux6ufjno4" path="res://data/items/filleted_cod.tres" id="3_n2183"]
+[ext_resource type="Resource" uid="uid://cp0sbg38c50r1" path="res://data/items/fish/cod/raw_cod.tres" id="2_oqqig"]
+[ext_resource type="Resource" uid="uid://dms1ux6ufjno4" path="res://data/items/fish/cod/filleted_cod.tres" id="3_n2183"]
 
 [resource]
 script = ExtResource("2_51cpa")

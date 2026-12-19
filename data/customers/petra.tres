@@ -11,3 +11,4 @@ id = &"petra"
 display_name = "Петра"
 portrait = ExtResource("1_tpsti")
 order_pools = Array[ExtResource("1_sk6e1")]([ExtResource("2_iif0o")])
+dialogue_phrases = Array[String](["Приветствую, накормите?"])

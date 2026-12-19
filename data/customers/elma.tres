@@ -11,3 +11,4 @@ id = &"elma"
 display_name = "Эльма"
 portrait = ExtResource("1_isxqf")
 order_pools = Array[ExtResource("1_vnpfr")]([ExtResource("2_vnpfr")])
+dialogue_phrases = Array[String](["Доброе утро. Что сегодня на завтрак?"])
